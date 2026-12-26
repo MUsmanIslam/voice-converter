@@ -101,8 +101,9 @@ const para = (inner: string, style = '') => `<w:p>${style ? `<w:pPr><w:pStyle w:
 
 async function convertBody(body: string, ignore?: string[]) {
   const zip = new JSZip()
-  zip.file('word/document.xml', `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`)
+  zip.file('word/document.xml', `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`, { createFolders: false })
   const r = await replaceSynonymsInDocx(await zip.generateAsync({ type: 'uint8array' }), createSynonymReplacer(careful as Thesaurus), { ignore }, undefined, xmldom)
+  assert.ok(!Object.values((await JSZip.loadAsync(r.data)).files).some((f) => f.dir))
   const xml = await (await JSZip.loadAsync(r.data)).file('word/document.xml')!.async('string')
   return { ...r, xml, text: xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').trim() }
 }

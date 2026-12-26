@@ -104,7 +104,8 @@ export async function convertDocx(
     }
   }
 
-  zip.file('word/document.xml', new dom.XMLSerializer().serializeToString(doc))
+  // createFolders: false, because Word can refuse a file that has separate folder entries.
+  zip.file('word/document.xml', new dom.XMLSerializer().serializeToString(doc), { createFolders: false })
   const data = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' })
   onProgress?.(1)
   return { data, converted, unchanged, changes }
@@ -193,7 +194,8 @@ export async function replaceSynonymsInDocx(
     }
   }
 
-  zip.file('word/document.xml', new dom.XMLSerializer().serializeToString(doc))
+  // createFolders: false, because Word can refuse a file that has separate folder entries.
+  zip.file('word/document.xml', new dom.XMLSerializer().serializeToString(doc), { createFolders: false })
   const data = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' })
   onProgress?.(1)
   return { data, converted, unchanged, changes }
