@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "compromise": "14.22.0",
+    "docx": "9.21.0",
+    "mammoth": "1.13.1",
     "nuxt": "4.7.1"
   },
   "engines": {
