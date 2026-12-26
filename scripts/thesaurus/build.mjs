@@ -18,7 +18,8 @@ const MAX_PER_POS = 6;
 const MIN_SOURCE_COUNT = 20; // how common a word must be to get an entry
 const MIN_TARGET_COUNT = 40; // how common a synonym must be to be suggested
 const MIN_SCORE = 0.3;
-const HAND_PICKED_ONLY = 3500; // the most common words have too many meanings to choose for automatically
+const COMMON_WORDS = 3500; // these have many meanings, so automatic choices must be much surer
+const MIN_COMMON_SCORE = 0.55;
 
 // Not in cuss (or rated low there), but wrong to suggest unprompted.
 const BLOCKED = new Set(
@@ -34,7 +35,7 @@ const frequency = new Map();
 for (const { word, count } of require('subtlex-word-frequencies')) {
   if (word === word.toLowerCase()) frequency.set(word, count);
 }
-const mostCommon = new Set([...frequency].sort((a, b) => b[1] - a[1]).slice(0, HAND_PICKED_ONLY).map(([w]) => w));
+const mostCommon = new Set([...frequency].sort((a, b) => b[1] - a[1]).slice(0, COMMON_WORDS).map(([w]) => w));
 const freq = (w) => frequency.get(w) ?? 0;
 
 const moby = new Map();
@@ -104,13 +105,17 @@ for (const [pos, file] of Object.entries(FILES)) {
   }
 }
 
+// Hand-picked entries. An empty string means "never replace"; "vt" is a verb followed by its object.
+const overrides = JSON.parse(readFileSync(new URL('./overrides.json', import.meta.url), 'utf8'));
+
 const out = {};
 for (const [id, offsets] of sensesOf) {
   const [word, pos] = id.split('|');
-  if (freq(word) < MIN_SOURCE_COUNT || mostCommon.has(word)) continue;
+  if (freq(word) < MIN_SOURCE_COUNT || Object.hasOwn(overrides, word)) continue;
+  const isCommon = mostCommon.has(word);
   // Skip rare uses: "pitch" as a verb of the sky, "tin" as a verb.
   const total = ['n', 'v', 'a', 'r'].reduce((sum, p) => sum + (senseTotal.get(`${word}|${p}`) ?? 0), 0);
-  if (senseTotal.get(id) / total < 0.35) continue;
+  if (senseTotal.get(id) / total < (isCommon ? 0.6 : 0.35)) continue;
   const scores = new Map();
   const add = (c, value) => {
     if (pos === 'n' && /[^sui]s$/.test(c)) return; // plural: would break "is"/"are"
@@ -135,15 +140,13 @@ for (const [id, offsets] of sensesOf) {
       const common = Math.min(1, Math.log10(freq(c)) / 3.5);
       return [c, (score * (0.3 + 0.3 * confirmed) + 1.3 * alike) * (0.4 + 0.6 * common)];
     })
-    .filter(([, score]) => score >= MIN_SCORE)
+    .filter(([, score]) => score >= (isCommon ? MIN_COMMON_SCORE : MIN_SCORE))
     .sort((a, b) => b[1] - a[1])
     .slice(0, MAX_PER_POS)
     .map(([c]) => c);
   if (ranked.length) (out[word] ??= {})[pos] = ranked.join(' ');
 }
 
-// Hand-picked entries for very common words. An empty string means "never replace".
-const overrides = JSON.parse(readFileSync(new URL('./overrides.json', import.meta.url), 'utf8'));
 for (const [word, entry] of Object.entries(overrides)) {
   out[word] = { ...out[word], ...entry };
 }

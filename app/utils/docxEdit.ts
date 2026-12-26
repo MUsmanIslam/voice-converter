@@ -141,7 +141,7 @@ const wordsIn = (s: string) => s.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g
 // Good enough to count "method" and "methods", "verify" and "verified" together.
 const rough = (w: string) => w.replace(/(ies|ied)$/, 'y').replace(/(?:es|ed|ing|s)$/, '').replace(/e$/, '')
 
-export type SynonymDocxOptions = { ignore?: string[] }
+export type SynonymDocxOptions = { ignore?: string[]; linkingWords?: boolean }
 
 /** Replace words in a Word file with synonyms. `converted` counts words, `unchanged` counts paragraphs. */
 export async function replaceSynonymsInDocx(
@@ -176,7 +176,7 @@ export async function replaceSynonymsInDocx(
       // Short pieces are labels, table heads and captions.
       const skip = inReferences || skipParagraph(p) || wordsIn(text).length < 5
       const safe = [...text.matchAll(PROTECTED)].map((m) => [m.index, m.index + m[0].length] as const)
-      const found = skip ? [] : replacer.replaceWithDetails(text, { ignore: options.ignore }).replacements
+      const found = skip ? [] : replacer.replaceWithDetails(text, options).replacements
       const swaps = found
         .filter((r) => !isKeyTerm(r.from) && !safe.some(([a, b]) => r.index < b && r.index + r.from.length > a))
         // Don't bring in a word that already has its own meaning in this document.

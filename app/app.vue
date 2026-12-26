@@ -74,6 +74,7 @@ async function runSynonyms() {
   try {
     const { replaceWithDetails } = await load()
     swaps.value = replaceWithDetails(text, {
+      linkingWords: true,
       randomize: shuffle.value,
       probability: amount.value / 100,
       ignore: keep.value.split(/[\s,]+/).filter(Boolean),

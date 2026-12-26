@@ -15,6 +15,7 @@ Word files use a shorter, stricter list (`app/data/document-synonyms.json`). Hea
 list and words used often in the file are left alone.
 
 - Logic: `app/utils/synonyms.ts`. Composable: `app/composables/useSynonymReplacer.ts`.
+- `vt` in the overrides means "only when an object follows": "eats an apple", not "time to eat".
 - To change a word's synonyms, edit `scripts/thesaurus/overrides.json`, then run
   `cd scripts/thesaurus && npm install && npm run build`. An empty string means "never replace".
 

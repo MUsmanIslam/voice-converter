@@ -26,8 +26,27 @@ test('chooses by part of speech', () => {
   assert.match(replaceSynonyms('We need to test it.'), /to check/)
 })
 
-test('keeps fixed verb pairs together', () => {
-  assert.equal(replaceSynonyms('He is looking for it.'), 'He is looking for it.')
+test('changes a verb pair only when the pair is safe', () => {
+  assert.equal(replaceSynonyms('He is looking for it.'), 'He is searching for it.')
+  assert.equal(replaceSynonyms('She gave up.'), 'She gave up.')
+})
+
+test('uses object-only synonyms only before an object', () => {
+  assert.equal(replaceSynonyms('John eats an apple.'), 'John consumes an apple.')
+  assert.equal(replaceSynonyms('It is time to eat.'), 'It is time to eat.')
+  assert.match(replaceSynonyms('He runs a hotel.'), /^He operates a/)
+})
+
+test('changes linking words only when asked, and only where they fit', () => {
+  const on = { linkingWords: true }
+  assert.equal(replaceSynonyms('She is very happy.'), 'She is very glad.')
+  assert.equal(replaceSynonyms('She is very happy.', on), 'She is extremely glad.')
+  assert.match(replaceSynonyms('How many people came?', on), /^How many /)
+  assert.match(replaceSynonyms('It fell because of the rain.', on), /because of/)
+})
+
+test('changes most words in everyday sentences', () => {
+  assert.equal(replaceSynonyms('She cooked dinner and he washed the dishes.'), 'She prepared supper and he cleaned the plates.')
 })
 
 test('never builds words like "beautifuler"', () => {

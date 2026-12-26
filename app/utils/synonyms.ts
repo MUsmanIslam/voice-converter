@@ -4,7 +4,8 @@
 import nlp from 'compromise'
 
 export type Pos = 'n' | 'v' | 'a' | 'r'
-export type Thesaurus = Record<string, Partial<Record<Pos, string>>>
+/** Synonyms by part of speech. `vt` holds verb synonyms that need an object: "eat an apple", not "eat". */
+export type Thesaurus = Record<string, Partial<Record<Pos | 'vt', string>>>
 
 export type SynonymOptions = {
   /** Pick a random synonym instead of the best one. */
@@ -15,6 +16,8 @@ export type SynonymOptions = {
   ignore?: string[]
   /** Synonyms never to use. */
   exclude?: string[]
+  /** Also change small linking words such as "very" and "because". */
+  linkingWords?: boolean
   /** Your own synonyms by base form. These win over the dictionary. */
   custom?: Record<string, string[]>
   /** Random source, for repeatable results. */
@@ -37,6 +40,29 @@ some any all both each few other such own same here there when where why how wha
 go goes going went gone let lets got please thing things`.split(/\s+/),
 )
 
+// Linking words with a safe swap, and the neighbours that make the swap wrong ("how many", "many of").
+const LINKING: Record<string, { to: string[]; notAfter?: string; notBefore?: string }> = {
+  very: { to: ['extremely', 'highly', 'really'], notAfter: 'the this that', notBefore: 'much same first last' },
+  many: { to: ['numerous', 'countless'], notAfter: 'how so as too very not', notBefore: 'of more' },
+  because: { to: ['since', 'as'], notAfter: 'just only', notBefore: 'of' },
+  but: { to: ['yet', 'though'], notAfter: 'nothing all anything everything none', notBefore: 'also' },
+  also: { to: ['additionally'], notAfter: 'but' },
+  although: { to: ['though'] },
+  though: { to: ['although'], notAfter: 'even as' },
+  while: { to: ['whilst'], notAfter: 'a the' },
+  until: { to: ['till'] },
+  every: { to: ['each'], notBefore: 'other single' },
+  several: { to: ['various'], notBefore: 'of' },
+  therefore: { to: ['thus', 'consequently'] },
+  however: { to: ['nevertheless'], notBefore: 'much many' },
+  perhaps: { to: ['maybe', 'possibly'] },
+  maybe: { to: ['perhaps', 'possibly'] },
+  under: { to: ['beneath', 'below'] },
+  near: { to: ['beside'], notBefore: 'to' },
+  quite: { to: ['fairly', 'rather'], notAfter: 'not' },
+  enough: { to: ['sufficient'], notBefore: 'to of for' },
+}
+
 // Tags from compromise that mean "leave this word alone".
 const SKIP_TAGS = [
   'ProperNoun', 'Pronoun', 'Possessive', 'Determiner', 'Preposition', 'Conjunction', 'Auxiliary', 'Copula',
@@ -45,6 +71,13 @@ const SKIP_TAGS = [
 ]
 
 // A verb followed by one of these is usually a fixed pair: "look for", "wait for", "give up".
+// These pairs do have a safe swap for the verb.
+const VERB_PAIRS: Record<string, string> = {
+  'look for': 'search hunt', 'search for': 'look hunt', 'talk to': 'speak', 'talk about': 'speak', 'speak to': 'talk',
+  'speak about': 'talk', 'walk to': 'stroll', 'go to': 'travel', 'start to': 'begin', 'begin to': 'start',
+  'want to': 'wish', 'try to': 'attempt', 'continue to': 'proceed', 'move to': 'relocate', 'turn into': 'transform',
+  'learn about': 'read', 'shout at': 'yell', 'yell at': 'shout', 'laugh at': 'giggle', 'arrive at': 'appear',
+}
 const VERB_PARTNERS = new Set('for to at of on off up out with about after into'.split(' '))
 
 const syllables = (word: string) => word.replace(/e$/, '').match(/[aeiouy]+/g)?.length ?? 1
@@ -149,13 +182,13 @@ export function createSynonymReplacer(thesaurus: Thesaurus) {
     const key = String(word ?? '').toLowerCase()
     if (!Object.hasOwn(thesaurus, key)) return []
     const entry = thesaurus[key]!
-    const lists = pos ? [entry[pos] ?? ''] : Object.values(entry)
+    const lists = pos ? [entry[pos] ?? ''] : (['n', 'v', 'a', 'r'] as Pos[]).map((p) => entry[p] ?? '')
     return [...new Set(lists.flatMap((list) => list.split(' ').filter(Boolean)))]
   }
 
   /** Replace words and report what changed. */
   function replaceWithDetails(text: string, options: SynonymOptions = {}): { text: string; replacements: Replacement[] } {
-    const { randomize = false, probability = 1, ignore = [], exclude = [], custom = {}, random = Math.random } = options
+    const { randomize = false, probability = 1, ignore = [], exclude = [], linkingWords = false, custom = {}, random = Math.random } = options
     if (typeof text !== 'string' || !text.trim()) return { text: text ?? '', replacements: [] }
 
     const ignored = new Set(ignore.map((w) => w.toLowerCase()))
@@ -169,22 +202,40 @@ export function createSynonymReplacer(thesaurus: Thesaurus) {
       const lower = word.toLowerCase()
       const index: number = term.offset?.start
       const next = terms[i + 1]
-      if (!/^[a-z]{2,}$/.test(lower) || STOP_WORDS.has(lower) || ignored.has(lower)) return
+      if (!/^[a-z]{2,}$/.test(lower) || ignored.has(lower)) return
       if (next?.text === '') return // first half of a contraction such as "don't"
       if (text.slice(index, index + word.length) !== word) return
-      if (term.tags.includes('Verb') && !/[^\s]/.test(term.post) && VERB_PARTNERS.has(next?.text.toLowerCase())) return
+
+      const pick = (found: string[]) => {
+        const choices = found
+          .filter((s) => !excluded.has(s.toLowerCase()) && s.toLowerCase() !== lower)
+          .map((s) => matchCase(word, s))
+        if (!choices.length || random() >= probability) return
+        replacements.push({ from: word, to: choices[randomize ? Math.floor(random() * choices.length) : 0]!, index, choices })
+      }
+
+      const link = linkingWords && !own.has(lower) && Object.hasOwn(LINKING, lower) ? LINKING[lower] : undefined
+      if (link) {
+        const near = (list: string | undefined, t: any) => !!t && !!list?.split(' ').includes(t.text.toLowerCase())
+        if (!near(link.notAfter, terms[i - 1]) && !near(link.notBefore, next)) pick(link.to)
+        return
+      }
+      if (term.tags.includes('Verb') && !/[^\s]/.test(term.post) && VERB_PARTNERS.has(next?.text.toLowerCase())) {
+        const pair = analyse(lower, term.tags)
+        const verbs = pair && !ignored.has(pair.base) && !term.tags.includes('Auxiliary') ? VERB_PAIRS[`${pair.base} ${next.text.toLowerCase()}`] : undefined
+        if (verbs) pick(verbs.split(' ').map(pair!.inflect).filter((s): s is string => !!s))
+        return
+      }
+      if (STOP_WORDS.has(lower)) return
+      if (/^ask/.test(lower) && /^(an?|questions?|many|some)$/i.test(next?.text ?? '')) return // "ask a question" is not "request a question"
 
       const info = analyse(lower, term.tags)
       if (!info || ignored.has(info.base)) return
-      const choices = (own.get(info.base) ?? getSynonyms(info.base, info.pos))
-        .filter((s) => !excluded.has(s.toLowerCase()))
-        .map(info.inflect)
-        .filter((s): s is string => !!s && s.toLowerCase() !== lower)
-        .map((s) => matchCase(word, s))
-      if (!choices.length || random() >= probability) return
-
-      const to = choices[randomize ? Math.floor(random() * choices.length) : 0]!
-      replacements.push({ from: word, to, index, choices })
+      const hasObject = info.pos === 'v' && next && !/[^\s]/.test(term.post)
+        && ['Determiner', 'Possessive', 'Adjective', 'Noun'].some((t) => next.tags.includes(t)) && !next.tags.includes('Pronoun')
+      const withObject = hasObject && Object.hasOwn(thesaurus, info.base) ? thesaurus[info.base]!.vt : undefined
+      const bases = own.get(info.base) ?? withObject?.split(' ').filter(Boolean) ?? getSynonyms(info.base, info.pos)
+      pick([...new Set(bases)].filter((s) => !excluded.has(s)).map(info.inflect).filter((s): s is string => !!s))
     })
 
     return { text: applyReplacements(text, replacements), replacements }

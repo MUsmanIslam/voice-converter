@@ -6,10 +6,11 @@ import { convertDocx, replaceSynonymsInDocx, type DocxResult } from '~/utils/doc
 // The file is edited in place, so tables, headings and layout stay exactly as they were.
 
 type Mode = 'passive' | 'active' | 'synonyms'
-const { loadForDocuments } = useSynonymReplacer()
+const { load, loadForDocuments } = useSynonymReplacer()
 
 const fileName = ref('')
 const keep = ref('')
+const moreWords = ref(false)
 const original = ref<ArrayBuffer | null>(null)
 const result = ref<DocxResult | null>(null)
 const progress = ref(0)
@@ -56,7 +57,7 @@ async function convert(m: Mode) {
       progress.value = 10 + Math.round(f * 80)
     }
     const r = m === 'synonyms'
-      ? await replaceSynonymsInDocx(file, await loadForDocuments(), { ignore: keep.value.split(/[\s,]+/).filter(Boolean) }, onProgress)
+      ? await replaceSynonymsInDocx(file, await (moreWords.value ? load() : loadForDocuments()), { ignore: keep.value.split(/[\s,]+/).filter(Boolean), linkingWords: moreWords.value }, onProgress)
       : await convertDocx(file, m, onProgress)
     stage.value = 'Preparing the preview'
     progress.value = 92
@@ -158,6 +159,7 @@ async function downloadPdf() {
     <div class="keep">
       <label for="doc-keep">Words to keep when replacing synonyms (optional)</label>
       <input id="doc-keep" v-model="keep" type="text" placeholder="e.g. pipeline, ledger" />
+      <label class="check"><input v-model="moreWords" type="checkbox" /> Change as many words as possible (check the result carefully)</label>
       <p class="hint">Headings, quotes, citations, the reference list and words used often in the file are always kept.</p>
     </div>
 
@@ -200,7 +202,8 @@ async function downloadPdf() {
 .pick input { font: inherit; font-size: .95rem; }
 .keep { margin-top: 14px; font-size: .95rem; }
 .keep label { display: block; margin-bottom: 4px; }
-.keep input { width: 100%; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.keep .check { margin-top: 10px; }
+.keep input[type="text"] { width: 100%; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
 .keep .hint { margin: 6px 0 0; }
 .progress { margin-top: 14px; }
 .bar { height: 10px; background: var(--accent-2); border-radius: 999px; overflow: hidden; }

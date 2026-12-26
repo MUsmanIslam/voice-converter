@@ -5,23 +5,65 @@
   "absolutely": {
     "r": "utterly"
   },
+  "accent": {
+    "n": ""
+  },
   "accept": {
-    "v": ""
+    "v": "approve"
+  },
+  "accident": {
+    "n": "mishap"
   },
   "account": {
     "n": ""
   },
+  "accuse": {
+    "v": "blame"
+  },
+  "actor": {
+    "n": "performer"
+  },
+  "actually": {
+    "r": "truly really"
+  },
   "add": {
     "v": "include"
   },
+  "admire": {
+    "v": "respect"
+  },
   "admit": {
-    "v": "acknowledge confess"
+    "v": "confess acknowledge"
+  },
+  "advice": {
+    "n": "guidance counsel"
+  },
+  "advise": {
+    "v": "counsel recommend"
+  },
+  "affair": {
+    "n": ""
   },
   "afraid": {
     "a": "frightened scared"
   },
+  "after": {
+    "n": ""
+  },
+  "again": {
+    "r": "anew"
+  },
+  "ago": {
+    "r": ""
+  },
   "agree": {
     "v": "concur"
+  },
+  "airport": {
+    "n": ""
+  },
+  "alien": {
+    "n": ""
   },
   "allow": {
     "v": "permit"
@@ -29,21 +71,61 @@
   "almost": {
     "r": "nearly"
   },
+  "alone": {
+    "r": ""
+  },
+  "already": {
+    "r": ""
+  },
+  "always": {
+    "r": "constantly"
+  },
   "amazing": {
-    "a": "astonishing incredible remarkable"
+    "a": "astonishing incredible"
+  },
+  "anger": {
+    "n": "rage fury"
+  },
+  "angrily": {
+    "r": "furiously"
   },
   "angry": {
     "a": "furious irate annoyed"
+  },
+  "animal": {
+    "n": "creature beast"
+  },
+  "another": {
+    "n": ""
   },
   "answer": {
     "v": "reply respond",
     "n": "reply response"
   },
+  "apartment": {
+    "n": "flat"
+  },
   "apologize": {
     "v": ""
   },
+  "appear": {
+    "v": "seem"
+  },
+  "apple": {
+    "n": ""
+  },
   "appreciate": {
     "v": "value"
+  },
+  "approach": {
+    "n": "",
+    "v": "near"
+  },
+  "approaching": {
+    "n": ""
+  },
+  "approve": {
+    "v": "endorse"
   },
   "approximately": {
     "r": "roughly"
@@ -51,37 +133,144 @@
   "area": {
     "n": "region zone"
   },
+  "argue": {
+    "v": "quarrel bicker"
+  },
+  "argument": {
+    "n": "quarrel dispute"
+  },
+  "armed": {
+    "n": ""
+  },
+  "army": {
+    "n": "military"
+  },
+  "around": {
+    "n": ""
+  },
+  "arrest": {
+    "v": "detain apprehend"
+  },
   "arrive": {
-    "v": ""
+    "v": "come"
+  },
+  "article": {
+    "n": "essay"
+  },
+  "artist": {
+    "n": ""
+  },
+  "as": {
+    "n": ""
   },
   "ask": {
     "v": "request",
     "n": ""
   },
+  "assemble": {
+    "v": "build construct"
+  },
+  "assume": {
+    "v": "presume"
+  },
+  "assumed": {
+    "n": ""
+  },
+  "attack": {
+    "v": "assault",
+    "n": "assault raid"
+  },
   "attempt": {
     "v": "try",
     "n": "try effort"
   },
+  "attractive": {
+    "a": "appealing charming",
+    "r": ""
+  },
+  "author": {
+    "n": "writer"
+  },
+  "authorities": {
+    "n": ""
+  },
+  "autumn": {
+    "n": "fall"
+  },
+  "award": {
+    "n": "prize honor",
+    "v": "grant"
+  },
+  "away": {
+    "r": ""
+  },
   "awful": {
     "a": "terrible dreadful horrible"
   },
+  "babe": {
+    "n": ""
+  },
   "baby": {
-    "n": "infant"
+    "n": "infant newborn"
   },
   "back": {
     "n": "",
     "r": "",
     "a": ""
   },
+  "backup": {
+    "n": ""
+  },
   "bad": {
     "a": "awful terrible poor",
     "r": "badly"
   },
+  "badly": {
+    "r": "poorly"
+  },
   "bag": {
     "n": "sack"
   },
+  "bake": {
+    "v": "cook"
+  },
+  "ball": {
+    "n": ""
+  },
+  "bank": {
+    "n": ""
+  },
+  "basic": {
+    "n": "",
+    "a": "fundamental elementary"
+  },
+  "basket": {
+    "n": ""
+  },
+  "beach": {
+    "n": "shore coast"
+  },
+  "beat": {
+    "v": "defeat"
+  },
+  "beating": {
+    "n": ""
+  },
   "beautiful": {
-    "a": "lovely gorgeous attractive stunning"
+    "a": "lovely gorgeous attractive"
+  },
+  "become": {
+    "v": ""
+  },
+  "bed": {
+    "n": ""
+  },
+  "before": {
+    "n": ""
+  },
+  "beg": {
+    "n": "",
+    "v": "plead implore"
   },
   "begin": {
     "v": "start commence"
@@ -89,11 +278,26 @@
   "beginning": {
     "n": "start"
   },
+  "being": {
+    "n": ""
+  },
+  "belief": {
+    "n": "conviction"
+  },
   "believe": {
+    "v": "trust"
+  },
+  "belong": {
     "v": ""
+  },
+  "bend": {
+    "v": "curve"
   },
   "benefit": {
     "n": "advantage"
+  },
+  "bicycle": {
+    "n": "bike cycle"
   },
   "big": {
     "a": "large huge enormous",
@@ -102,57 +306,188 @@
   "bigger": {
     "a": "larger"
   },
+  "bike": {
+    "n": "bicycle cycle"
+  },
+  "bird": {
+    "n": ""
+  },
+  "birthday": {
+    "n": ""
+  },
+  "bite": {
+    "v": "nip"
+  },
+  "bitter": {
+    "a": "sour"
+  },
+  "black": {
+    "a": "ebony"
+  },
+  "blade": {
+    "n": ""
+  },
+  "blame": {
+    "v": "accuse"
+  },
+  "blanket": {
+    "n": "quilt"
+  },
+  "blood": {
+    "n": ""
+  },
+  "blue": {
+    "a": "azure"
+  },
+  "boat": {
+    "n": "ship vessel"
+  },
+  "body": {
+    "n": ""
+  },
+  "boil": {
+    "v": "simmer"
+  },
   "book": {
     "v": "reserve",
-    "n": ""
+    "n": "volume"
+  },
+  "border": {
+    "n": "boundary"
+  },
+  "bored": {
+    "a": ""
   },
   "boring": {
     "a": "dull tedious"
   },
+  "borrow": {
+    "v": ""
+  },
   "boss": {
     "n": "manager supervisor"
   },
+  "bother": {
+    "n": "",
+    "v": "annoy trouble"
+  },
+  "bottle": {
+    "n": "flask"
+  },
+  "bottom": {
+    "n": "base"
+  },
   "box": {
-    "v": ""
+    "v": "",
+    "n": "container carton"
   },
   "boy": {
     "n": "lad"
   },
+  "brain": {
+    "n": "mind"
+  },
   "brave": {
     "a": "courageous bold fearless"
   },
+  "bread": {
+    "n": ""
+  },
   "break": {
-    "v": "",
+    "v": "shatter smash",
     "n": "pause"
   },
+  "breakfast": {
+    "n": ""
+  },
+  "bridge": {
+    "n": ""
+  },
   "bright": {
-    "a": "brilliant"
+    "a": "brilliant radiant"
   },
   "bring": {
-    "v": ""
+    "v": "carry"
+  },
+  "broke": {
+    "n": ""
+  },
+  "broken": {
+    "a": "damaged shattered"
+  },
+  "brother": {
+    "n": "sibling"
+  },
+  "brown": {
+    "a": "tan chestnut"
+  },
+  "brush": {
+    "v": "sweep"
+  },
+  "budget": {
+    "n": ""
+  },
+  "bug": {
+    "n": "insect"
   },
   "build": {
-    "v": "construct create"
+    "v": "construct erect"
   },
   "building": {
     "n": "structure"
   },
+  "bull": {
+    "n": ""
+  },
+  "bullshit": {
+    "n": ""
+  },
+  "bunch": {
+    "n": "cluster"
+  },
+  "burn": {
+    "v": "scorch"
+  },
+  "bus": {
+    "n": "coach"
+  },
+  "business": {
+    "n": "company firm"
+  },
   "busy": {
     "a": "occupied"
+  },
+  "but": {
+    "n": ""
   },
   "buy": {
     "v": "purchase acquire",
     "n": "bargain"
   },
+  "by": {
+    "n": ""
+  },
+  "cable": {
+    "n": ""
+  },
+  "cake": {
+    "n": ""
+  },
   "call": {
-    "v": "",
+    "v": "phone summon",
+    "n": ""
+  },
+  "calling": {
     "n": ""
   },
   "calm": {
     "a": "peaceful serene tranquil"
   },
+  "candy": {
+    "n": "sweet"
+  },
   "car": {
-    "n": "automobile vehicle auto"
+    "n": "automobile vehicle"
   },
   "care": {
     "n": "",
@@ -164,17 +499,26 @@
   "careful": {
     "a": "cautious"
   },
+  "carefully": {
+    "r": "cautiously"
+  },
   "carry": {
-    "v": "transport"
+    "v": "transport haul"
   },
   "case": {
     "n": ""
   },
+  "cat": {
+    "n": "feline kitty"
+  },
   "catch": {
-    "v": "capture"
+    "v": "capture grab"
   },
   "cause": {
     "v": ""
+  },
+  "center": {
+    "n": "middle core"
   },
   "certain": {
     "a": "sure"
@@ -182,8 +526,20 @@
   "certainly": {
     "r": "surely definitely"
   },
+  "chair": {
+    "n": "seat"
+  },
+  "challenge": {
+    "n": ""
+  },
+  "champ": {
+    "n": ""
+  },
+  "chance": {
+    "n": "opportunity"
+  },
   "change": {
-    "v": "alter modify adjust",
+    "v": "alter modify",
     "n": "alteration shift"
   },
   "chase": {
@@ -194,36 +550,69 @@
     "a": "inexpensive affordable"
   },
   "check": {
-    "v": "verify inspect examine",
+    "v": "verify inspect",
     "n": "inspection"
   },
   "child": {
     "n": "kid youngster"
   },
   "choice": {
-    "n": "option selection"
+    "n": "option"
   },
   "choose": {
     "v": "select pick"
   },
+  "church": {
+    "n": ""
+  },
+  "circle": {
+    "n": "ring"
+  },
   "city": {
     "n": "metropolis"
   },
+  "class": {
+    "n": "lesson"
+  },
   "clean": {
     "a": "spotless tidy",
-    "v": "cleanse"
+    "v": "scrub tidy"
   },
   "clear": {
     "a": "plain obvious",
     "v": ""
   },
+  "clearly": {
+    "r": "plainly obviously"
+  },
   "clever": {
     "a": "smart intelligent"
+  },
+  "climb": {
+    "v": "ascend scale"
+  },
+  "clock": {
+    "n": "timepiece"
   },
   "close": {
     "v": "shut",
     "a": "near",
     "r": "near"
+  },
+  "closet": {
+    "n": ""
+  },
+  "clothes": {
+    "n": ""
+  },
+  "coach": {
+    "n": "trainer"
+  },
+  "coat": {
+    "n": "jacket"
+  },
+  "coffee": {
+    "n": ""
   },
   "cold": {
     "a": "chilly frigid icy"
@@ -231,14 +620,29 @@
   "collect": {
     "v": "gather"
   },
+  "color": {
+    "n": "shade hue"
+  },
   "come": {
-    "v": ""
+    "v": "arrive"
   },
   "comfortable": {
     "a": "cozy"
   },
+  "command": {
+    "v": "order"
+  },
+  "commission": {
+    "n": ""
+  },
+  "common": {
+    "a": "ordinary"
+  },
   "company": {
     "n": "firm business"
+  },
+  "complain": {
+    "v": "grumble"
   },
   "complete": {
     "v": "finish",
@@ -247,11 +651,20 @@
   "completely": {
     "r": "totally entirely"
   },
+  "computer": {
+    "n": "machine"
+  },
   "consider": {
     "v": "contemplate"
   },
+  "considered": {
+    "n": ""
+  },
+  "construction": {
+    "n": ""
+  },
   "continue": {
-    "v": "proceed"
+    "v": "proceed persist"
   },
   "conversation": {
     "n": "discussion chat"
@@ -260,18 +673,45 @@
     "v": "prepare",
     "n": "chef"
   },
+  "cookie": {
+    "n": "biscuit"
+  },
+  "cool": {
+    "a": "chilly"
+  },
+  "copy": {
+    "v": "duplicate replicate"
+  },
+  "corner": {
+    "n": ""
+  },
   "correct": {
     "a": "right accurate"
   },
   "cost": {
-    "n": "expense price",
+    "n": "price expense",
     "v": ""
+  },
+  "couch": {
+    "n": "sofa"
+  },
+  "count": {
+    "v": "tally"
   },
   "country": {
     "n": "nation state"
   },
+  "courage": {
+    "n": "bravery"
+  },
+  "court": {
+    "n": ""
+  },
   "cover": {
     "v": ""
+  },
+  "crazy": {
+    "a": "insane wild"
   },
   "create": {
     "v": "produce make"
@@ -279,24 +719,73 @@
   "crime": {
     "n": "offense"
   },
+  "criminal": {
+    "n": "offender crook"
+  },
+  "crowd": {
+    "n": "mob throng"
+  },
+  "cruel": {
+    "a": "brutal ruthless"
+  },
+  "cry": {
+    "v": "weep sob"
+  },
+  "cup": {
+    "n": "mug"
+  },
+  "cure": {
+    "v": "heal remedy",
+    "n": "remedy"
+  },
   "customer": {
     "n": "client"
   },
+  "cut": {
+    "v": "slice chop"
+  },
+  "cute": {
+    "a": "adorable"
+  },
+  "dad": {
+    "n": "father"
+  },
   "damage": {
-    "v": "harm",
+    "v": "harm ruin",
     "n": "harm"
+  },
+  "dame": {
+    "n": ""
+  },
+  "dance": {
+    "v": "sway"
   },
   "danger": {
     "n": "hazard peril"
   },
   "dangerous": {
-    "a": "hazardous risky unsafe perilous"
+    "a": "hazardous risky unsafe"
+  },
+  "dark": {
+    "a": "dim gloomy"
   },
   "dash": {
     "v": ""
   },
+  "data": {
+    "n": "information"
+  },
+  "daughter": {
+    "n": ""
+  },
+  "day": {
+    "n": ""
+  },
   "dead": {
     "a": "deceased lifeless"
+  },
+  "death": {
+    "n": "demise passing"
   },
   "decide": {
     "v": "determine"
@@ -304,23 +793,52 @@
   "decision": {
     "n": ""
   },
+  "defendant": {
+    "n": ""
+  },
   "delicious": {
-    "a": "tasty flavorful"
+    "a": "tasty scrumptious"
+  },
+  "deliver": {
+    "v": ""
+  },
+  "deny": {
+    "v": "dispute"
   },
   "describe": {
-    "v": "depict portray"
+    "v": "portray"
   },
   "deserve": {
     "v": "merit"
   },
+  "design": {
+    "n": "plan pattern",
+    "v": "plan devise"
+  },
+  "designed": {
+    "n": ""
+  },
   "desire": {
     "v": "want"
   },
+  "desk": {
+    "n": "table"
+  },
+  "despite": {
+    "n": ""
+  },
   "destroy": {
-    "v": "demolish wreck"
+    "v": "demolish ruin wreck"
+  },
+  "destroyed": {
+    "n": "",
+    "a": "ruined wrecked"
   },
   "develop": {
     "v": ""
+  },
+  "die": {
+    "v": "perish"
   },
   "difference": {
     "n": "distinction"
@@ -331,6 +849,15 @@
   "difficult": {
     "a": "hard tough challenging"
   },
+  "dining": {
+    "n": ""
+  },
+  "dinner": {
+    "n": "supper"
+  },
+  "dirt": {
+    "n": "soil"
+  },
   "dirty": {
     "a": "filthy grubby"
   },
@@ -340,42 +867,121 @@
   "discuss": {
     "v": "debate"
   },
+  "discussion": {
+    "n": "talk debate"
+  },
+  "disease": {
+    "n": "illness sickness"
+  },
+  "dish": {
+    "n": "plate"
+  },
   "doctor": {
     "n": "physician",
     "v": ""
   },
   "dog": {
-    "n": "hound",
+    "n": "hound canine",
     "v": ""
   },
+  "done": {
+    "n": ""
+  },
+  "door": {
+    "n": "doorway entrance"
+  },
   "doubt": {
-    "n": "uncertainty"
+    "n": "uncertainty",
+    "v": "question"
+  },
+  "down": {
+    "n": ""
+  },
+  "drag": {
+    "v": "pull haul"
   },
   "draw": {
     "v": "sketch"
   },
   "dream": {
-    "v": "imagine"
+    "v": "imagine",
+    "n": "vision"
+  },
+  "dreaming": {
+    "n": ""
+  },
+  "dress": {
+    "n": "gown"
+  },
+  "drill": {
+    "n": ""
+  },
+  "drink": {
+    "v": "sip",
+    "n": "beverage"
+  },
+  "drive": {
+    "v": "steer"
+  },
+  "driver": {
+    "n": "chauffeur motorist"
+  },
+  "drop": {
+    "v": "release"
+  },
+  "dry": {
+    "a": "arid"
+  },
+  "dust": {
+    "n": "dirt"
   },
   "early": {
     "r": "",
     "a": ""
   },
+  "earn": {
+    "v": "gain"
+  },
+  "earth": {
+    "n": "world globe"
+  },
+  "easily": {
+    "r": "effortlessly"
+  },
   "easy": {
     "a": "simple effortless straightforward"
   },
   "eat": {
-    "v": ""
+    "v": "",
+    "vt": "consume devour"
+  },
+  "eating": {
+    "n": ""
+  },
+  "edge": {
+    "n": "border rim"
   },
   "empty": {
     "a": "vacant"
+  },
+  "encourage": {
+    "v": "motivate inspire"
   },
   "end": {
     "v": "finish conclude",
     "n": "finish conclusion"
   },
+  "ended": {
+    "n": ""
+  },
   "enemy": {
     "n": "foe opponent"
+  },
+  "energy": {
+    "n": "vigor"
+  },
+  "engine": {
+    "n": "motor"
   },
   "enjoy": {
     "v": "relish savor"
@@ -386,11 +992,15 @@
   "enough": {
     "a": "sufficient"
   },
+  "enter": {
+    "v": "",
+    "vt": ""
+  },
   "entire": {
     "a": "whole complete"
   },
   "error": {
-    "n": "mistake fault"
+    "n": "mistake"
   },
   "escape": {
     "v": "flee"
@@ -401,20 +1011,55 @@
   "even": {
     "r": ""
   },
+  "evening": {
+    "n": ""
+  },
+  "event": {
+    "n": "occasion"
+  },
+  "ever": {
+    "r": ""
+  },
   "evidence": {
     "n": "proof"
   },
   "exactly": {
     "r": "precisely"
   },
+  "exam": {
+    "n": "test"
+  },
   "excellent": {
     "a": "superb outstanding"
+  },
+  "except": {
+    "n": ""
+  },
+  "excited": {
+    "a": "thrilled eager"
   },
   "exciting": {
     "a": "thrilling"
   },
+  "exhausted": {
+    "n": "",
+    "a": "drained weary"
+  },
+  "exist": {
+    "n": "",
+    "v": ""
+  },
+  "existence": {
+    "n": ""
+  },
   "expect": {
     "v": "anticipate"
+  },
+  "expensive": {
+    "a": "costly pricey"
+  },
+  "expert": {
+    "n": "specialist authority"
   },
   "explain": {
     "v": "clarify"
@@ -422,25 +1067,71 @@
   "extra": {
     "a": "additional"
   },
+  "eye": {
+    "n": ""
+  },
   "face": {
     "n": "",
     "v": "confront"
   },
+  "facility": {
+    "n": ""
+  },
+  "fact": {
+    "n": "truth"
+  },
+  "factory": {
+    "n": "plant mill"
+  },
   "fail": {
     "v": ""
+  },
+  "failure": {
+    "n": "flop"
+  },
+  "faith": {
+    "n": "belief trust"
+  },
+  "fall": {
+    "v": "tumble",
+    "n": "tumble"
+  },
+  "false": {
+    "a": "untrue incorrect"
+  },
+  "family": {
+    "n": "household"
   },
   "famous": {
     "a": "renowned celebrated"
   },
+  "far": {
+    "r": ""
+  },
+  "farmer": {
+    "n": "grower"
+  },
   "fast": {
-    "a": "quick rapid swift speedy",
+    "a": "quick rapid",
     "r": "quickly rapidly",
     "v": "",
     "n": ""
   },
+  "fat": {
+    "a": "plump chubby"
+  },
+  "father": {
+    "n": "dad"
+  },
+  "favorite": {
+    "a": "preferred"
+  },
   "fear": {
-    "n": "dread",
+    "n": "dread terror",
     "v": "dread"
+  },
+  "feed": {
+    "v": "nourish"
   },
   "feel": {
     "v": ""
@@ -452,6 +1143,18 @@
     "v": "battle",
     "n": "battle"
   },
+  "fighting": {
+    "n": ""
+  },
+  "fill": {
+    "v": ""
+  },
+  "film": {
+    "n": "movie"
+  },
+  "final": {
+    "a": "last ultimate"
+  },
   "finally": {
     "r": "eventually ultimately"
   },
@@ -459,44 +1162,118 @@
     "v": "discover locate",
     "n": ""
   },
+  "finding": {
+    "n": ""
+  },
   "finish": {
     "v": "complete conclude",
     "n": ""
   },
   "fire": {
-    "v": ""
+    "v": "",
+    "n": "blaze"
+  },
+  "first": {
+    "a": "initial"
+  },
+  "fish": {
+    "n": ""
   },
   "fix": {
     "v": "repair mend",
     "n": ""
   },
+  "flame": {
+    "n": "blaze"
+  },
+  "flat": {
+    "a": "level even"
+  },
+  "flight": {
+    "n": ""
+  },
+  "floor": {
+    "n": "ground"
+  },
+  "flower": {
+    "n": "blossom bloom"
+  },
+  "fly": {
+    "v": "soar"
+  },
   "follow": {
-    "v": ""
+    "v": "trail"
   },
   "food": {
-    "n": "nourishment"
+    "n": ""
+  },
+  "football": {
+    "n": "soccer"
+  },
+  "foreign": {
+    "a": "overseas"
+  },
+  "forest": {
+    "n": "woods woodland"
   },
   "forever": {
     "r": "eternally"
   },
+  "forget": {
+    "v": "overlook"
+  },
+  "forgive": {
+    "v": "pardon excuse"
+  },
   "form": {
-    "n": "",
+    "n": "document",
     "v": ""
   },
+  "former": {
+    "n": "",
+    "a": "previous"
+  },
   "free": {
+    "a": "complimentary"
+  },
+  "fresh": {
     "a": ""
   },
   "friend": {
     "n": "companion pal buddy"
   },
+  "front": {
+    "n": ""
+  },
+  "fruit": {
+    "n": ""
+  },
   "full": {
-    "a": ""
+    "a": "packed"
+  },
+  "fund": {
+    "v": "finance"
+  },
+  "funeral": {
+    "n": "burial"
   },
   "funny": {
     "a": "amusing humorous hilarious"
   },
+  "further": {
+    "n": ""
+  },
   "future": {
     "n": ""
+  },
+  "game": {
+    "n": "contest match"
+  },
+  "garbage": {
+    "n": "trash rubbish"
+  },
+  "garden": {
+    "n": "yard"
   },
   "gather": {
     "v": "collect"
@@ -505,7 +1282,10 @@
     "a": ""
   },
   "get": {
-    "v": "obtain receive acquire"
+    "v": "obtain acquire"
+  },
+  "ghost": {
+    "n": "spirit phantom"
   },
   "gift": {
     "n": "present"
@@ -515,31 +1295,114 @@
   },
   "give": {
     "v": "",
+    "n": "",
+    "vt": "provide offer"
+  },
+  "given": {
+    "n": ""
+  },
+  "glass": {
+    "n": ""
+  },
+  "go": {
     "n": ""
   },
   "goal": {
     "n": "aim objective"
+  },
+  "going": {
+    "n": ""
   },
   "good": {
     "a": "great excellent fine",
     "n": "",
     "r": "well"
   },
+  "goose": {
+    "n": ""
+  },
+  "government": {
+    "n": ""
+  },
+  "grab": {
+    "v": "snatch seize"
+  },
+  "grade": {
+    "n": ""
+  },
+  "grandfather": {
+    "n": "grandpa"
+  },
+  "grandmother": {
+    "n": "grandma"
+  },
+  "granted": {
+    "n": ""
+  },
+  "grass": {
+    "n": "lawn"
+  },
+  "grateful": {
+    "a": "thankful"
+  },
+  "gray": {
+    "a": "silver"
+  },
   "great": {
     "a": "excellent superb wonderful"
   },
+  "green": {
+    "a": "emerald"
+  },
+  "greet": {
+    "v": "welcome"
+  },
   "group": {
-    "n": ""
+    "n": "bunch"
   },
   "grow": {
     "v": "expand"
+  },
+  "guard": {
+    "v": "protect",
+    "n": "sentry"
+  },
+  "guess": {
+    "v": "estimate suppose"
+  },
+  "guest": {
+    "n": "visitor"
+  },
+  "guilty": {
+    "a": ""
+  },
+  "gun": {
+    "n": "weapon firearm"
+  },
+  "guy": {
+    "n": "fellow chap"
+  },
+  "hair": {
+    "n": ""
+  },
+  "half": {
+    "n": ""
   },
   "hand": {
     "n": "",
     "v": ""
   },
+  "handsome": {
+    "a": "attractive"
+  },
+  "hang": {
+    "v": "dangle"
+  },
   "happen": {
     "v": "occur"
+  },
+  "happily": {
+    "r": "cheerfully joyfully"
   },
   "happiness": {
     "n": "joy delight"
@@ -548,14 +1411,17 @@
     "a": "glad joyful cheerful delighted"
   },
   "hard": {
-    "a": "difficult tough challenging",
-    "r": ""
+    "a": "difficult tough",
+    "r": "intensely"
   },
   "hardly": {
     "r": "barely scarcely"
   },
+  "hat": {
+    "n": "cap"
+  },
   "hate": {
-    "v": "detest loathe despise",
+    "v": "detest loathe",
     "n": "hatred"
   },
   "have": {
@@ -564,50 +1430,138 @@
   "head": {
     "n": ""
   },
+  "headache": {
+    "n": ""
+  },
+  "heal": {
+    "v": "cure mend"
+  },
   "hear": {
-    "v": ""
+    "v": "",
+    "vt": "overhear"
+  },
+  "heart": {
+    "n": ""
+  },
+  "heavy": {
+    "a": "weighty hefty"
+  },
+  "hell": {
+    "n": ""
   },
   "help": {
-    "v": "assist aid support",
+    "v": "assist aid",
     "n": "assistance support"
+  },
+  "helping": {
+    "n": ""
+  },
+  "hero": {
+    "n": "champion"
+  },
+  "hide": {
+    "v": "conceal"
   },
   "high": {
     "a": "tall lofty",
     "r": ""
   },
+  "hill": {
+    "n": "slope mound"
+  },
   "history": {
     "n": ""
   },
+  "hit": {
+    "v": "strike"
+  },
   "hold": {
     "v": "",
-    "n": ""
+    "n": "",
+    "vt": "grip clutch"
+  },
+  "hole": {
+    "n": "gap opening"
+  },
+  "holiday": {
+    "n": "vacation"
   },
   "home": {
-    "n": "house"
+    "n": "house residence"
+  },
+  "homework": {
+    "n": ""
   },
   "honest": {
     "a": "truthful sincere"
   },
+  "honestly": {
+    "r": ""
+  },
+  "hood": {
+    "n": ""
+  },
   "hope": {
-    "v": ""
+    "v": "wish",
+    "n": "optimism"
   },
   "horrible": {
     "a": "dreadful terrible awful"
   },
+  "horse": {
+    "n": "steed"
+  },
+  "hospital": {
+    "n": "clinic"
+  },
+  "host": {
+    "n": ""
+  },
+  "hot": {
+    "a": "scorching boiling"
+  },
+  "hotel": {
+    "n": "inn lodge"
+  },
+  "hour": {
+    "n": ""
+  },
   "house": {
     "n": "home residence"
   },
+  "hug": {
+    "v": "embrace cuddle",
+    "n": "embrace"
+  },
   "huge": {
-    "a": "enormous gigantic massive immense"
+    "a": "enormous gigantic massive"
   },
   "hungry": {
     "a": "starving famished"
   },
+  "hunt": {
+    "v": "chase"
+  },
+  "hunting": {
+    "n": ""
+  },
+  "hurry": {
+    "v": "rush hasten"
+  },
   "hurt": {
     "v": "injure harm"
   },
+  "hurting": {
+    "n": ""
+  },
+  "husband": {
+    "n": "spouse"
+  },
   "idea": {
     "n": "concept notion thought"
+  },
+  "illness": {
+    "n": "sickness disease"
   },
   "imagine": {
     "v": "picture envision"
@@ -625,7 +1579,7 @@
     "v": "enhance"
   },
   "include": {
-    "v": "contain"
+    "v": ""
   },
   "increase": {
     "v": "raise boost",
@@ -634,8 +1588,38 @@
   "information": {
     "n": "data"
   },
+  "injury": {
+    "n": "wound"
+  },
+  "innocent": {
+    "a": "blameless"
+  },
+  "insane": {
+    "a": "crazy"
+  },
+  "insect": {
+    "n": "bug"
+  },
+  "insult": {
+    "v": "offend"
+  },
   "interesting": {
     "a": "fascinating intriguing engaging"
+  },
+  "invite": {
+    "v": "welcome"
+  },
+  "island": {
+    "n": ""
+  },
+  "jacket": {
+    "n": "coat"
+  },
+  "jail": {
+    "n": "prison"
+  },
+  "jealous": {
+    "a": "envious"
   },
   "job": {
     "n": "task role"
@@ -643,34 +1627,92 @@
   "join": {
     "v": ""
   },
+  "joined": {
+    "n": ""
+  },
   "journey": {
     "n": "trip voyage"
+  },
+  "joy": {
+    "n": "delight happiness"
+  },
+  "jump": {
+    "v": "leap hop"
   },
   "keep": {
     "v": "retain"
   },
+  "key": {
+    "n": ""
+  },
+  "kick": {
+    "v": "boot"
+  },
   "kill": {
-    "v": ""
+    "v": "slay"
   },
   "kind": {
     "a": "gentle caring",
     "n": "type sort"
   },
+  "king": {
+    "n": "monarch ruler"
+  },
+  "kiss": {
+    "v": "peck"
+  },
+  "kitchen": {
+    "n": ""
+  },
+  "knock": {
+    "v": "tap"
+  },
   "know": {
     "v": ""
+  },
+  "lady": {
+    "n": "woman"
+  },
+  "lake": {
+    "n": ""
+  },
+  "lamp": {
+    "n": "light"
+  },
+  "land": {
+    "n": "ground soil"
+  },
+  "language": {
+    "n": "tongue"
   },
   "large": {
     "a": "big huge massive"
   },
   "last": {
-    "a": ""
+    "a": "final"
+  },
+  "late": {
+    "r": "",
+    "a": "tardy"
+  },
+  "later": {
+    "r": "afterward"
   },
   "laugh": {
     "v": "chuckle giggle",
     "n": "chuckle giggle"
   },
+  "laughter": {
+    "n": ""
+  },
+  "law": {
+    "n": ""
+  },
   "lawyer": {
     "n": "attorney"
+  },
+  "lay": {
+    "n": ""
   },
   "lazy": {
     "a": "idle sluggish"
@@ -678,18 +1720,42 @@
   "lead": {
     "v": "guide"
   },
+  "leader": {
+    "n": "chief"
+  },
   "learn": {
-    "v": ""
+    "v": "discover"
   },
   "leave": {
-    "v": "depart",
+    "v": "depart exit",
     "n": ""
+  },
+  "leaving": {
+    "n": ""
+  },
+  "lend": {
+    "v": "loan"
+  },
+  "lesson": {
+    "n": "class"
   },
   "letter": {
+    "n": "note"
+  },
+  "level": {
     "n": ""
   },
-  "life": {
+  "license": {
     "n": ""
+  },
+  "lie": {
+    "n": "falsehood"
+  },
+  "life": {
+    "n": "existence"
+  },
+  "lift": {
+    "v": "raise hoist"
   },
   "light": {
     "a": "",
@@ -701,20 +1767,26 @@
     "v": "enjoy"
   },
   "line": {
-    "n": ""
+    "n": "row"
   },
   "list": {
-    "n": ""
+    "n": "catalog"
   },
   "listen": {
     "v": ""
+  },
+  "listening": {
+    "n": ""
   },
   "little": {
     "a": "small tiny"
   },
   "live": {
-    "v": "reside",
+    "v": "reside dwell",
     "a": ""
+  },
+  "local": {
+    "a": "regional"
   },
   "lonely": {
     "a": "lonesome"
@@ -727,7 +1799,11 @@
     "n": "glance glimpse"
   },
   "lose": {
-    "v": ""
+    "v": "misplace",
+    "vt": "misplace"
+  },
+  "lot": {
+    "n": ""
   },
   "loud": {
     "a": "noisy"
@@ -742,19 +1818,50 @@
   "low": {
     "a": ""
   },
+  "luck": {
+    "n": "fortune"
+  },
   "lucky": {
     "a": "fortunate"
   },
+  "lunch": {
+    "n": "luncheon"
+  },
+  "machine": {
+    "n": "device appliance"
+  },
+  "mad": {
+    "a": "furious angry"
+  },
+  "madam": {
+    "n": ""
+  },
+  "magazine": {
+    "n": "periodical"
+  },
+  "maid": {
+    "n": ""
+  },
   "main": {
-    "a": "primary principal chief"
+    "a": "primary principal"
+  },
+  "maintain": {
+    "v": ""
   },
   "make": {
     "v": "",
-    "n": "brand"
+    "n": "brand",
+    "vt": "create produce"
   },
   "man": {
-    "n": "",
+    "n": "guy fellow",
     "v": ""
+  },
+  "manager": {
+    "n": "supervisor boss"
+  },
+  "market": {
+    "n": "marketplace bazaar"
   },
   "marry": {
     "v": "wed"
@@ -766,38 +1873,146 @@
   "matter": {
     "n": ""
   },
+  "maybe": {
+    "r": "perhaps possibly"
+  },
+  "meal": {
+    "n": ""
+  },
   "mean": {
     "v": "",
-    "a": ""
+    "a": "cruel nasty"
+  },
+  "measure": {
+    "v": "gauge"
+  },
+  "meat": {
+    "n": ""
+  },
+  "medal": {
+    "n": ""
+  },
+  "medicine": {
+    "n": "medication remedy"
   },
   "meet": {
-    "v": ""
+    "v": "",
+    "vt": "encounter"
   },
   "meeting": {
-    "n": "gathering"
+    "n": "gathering conference"
+  },
+  "mention": {
+    "v": "note"
+  },
+  "message": {
+    "n": "note memo"
+  },
+  "messy": {
+    "a": "untidy"
   },
   "method": {
     "n": "technique approach"
+  },
+  "middle": {
+    "n": "center"
+  },
+  "might": {
+    "n": ""
+  },
+  "military": {
+    "n": ""
+  },
+  "milk": {
+    "n": ""
+  },
+  "mind": {
+    "n": ""
   },
   "minute": {
     "n": "",
     "a": "tiny"
   },
+  "miracle": {
+    "n": ""
+  },
+  "miserable": {
+    "a": "wretched unhappy"
+  },
+  "miss": {
+    "v": "",
+    "vt": "overlook"
+  },
   "mistake": {
     "n": "error"
   },
+  "mix": {
+    "v": "blend stir"
+  },
+  "mixed": {
+    "n": ""
+  },
+  "mob": {
+    "n": ""
+  },
   "modern": {
-    "a": "contemporary current"
+    "a": "contemporary"
+  },
+  "mom": {
+    "n": "mother"
+  },
+  "moment": {
+    "n": "instant"
   },
   "money": {
     "n": "cash"
   },
-  "mouse": {
+  "month": {
     "n": ""
   },
-  "move": {
-    "v": "",
+  "mood": {
+    "n": "temper"
+  },
+  "moon": {
     "n": ""
+  },
+  "morning": {
+    "n": ""
+  },
+  "mother": {
+    "n": "mom"
+  },
+  "motive": {
+    "n": ""
+  },
+  "mountain": {
+    "n": "peak"
+  },
+  "mouse": {
+    "n": "rodent"
+  },
+  "move": {
+    "v": "shift relocate",
+    "n": ""
+  },
+  "movie": {
+    "n": "film"
+  },
+  "murder": {
+    "v": "kill slay",
+    "n": "killing"
+  },
+  "music": {
+    "n": ""
+  },
+  "name": {
+    "n": ""
+  },
+  "narrow": {
+    "a": "slim"
+  },
+  "national": {
+    "a": ""
   },
   "necessary": {
     "a": "essential required"
@@ -806,28 +2021,82 @@
     "v": "require",
     "n": ""
   },
+  "neighbor": {
+    "n": ""
+  },
   "nervous": {
     "a": "anxious uneasy"
   },
+  "network": {
+    "n": ""
+  },
+  "never": {
+    "r": ""
+  },
   "new": {
-    "a": "fresh recent modern",
+    "a": "fresh modern",
     "r": "newly"
   },
+  "news": {
+    "n": ""
+  },
+  "newspaper": {
+    "n": "paper"
+  },
+  "next": {
+    "a": "following subsequent"
+  },
   "nice": {
-    "a": "pleasant lovely kind"
+    "a": "pleasant lovely"
+  },
+  "night": {
+    "n": ""
+  },
+  "noise": {
+    "n": "sound racket"
+  },
+  "noon": {
+    "n": ""
+  },
+  "normal": {
+    "a": "ordinary usual typical"
+  },
+  "nothing": {
+    "n": ""
   },
   "notice": {
-    "v": "observe"
+    "v": "observe spot"
+  },
+  "now": {
+    "r": "currently presently"
   },
   "number": {
+    "n": "figure"
+  },
+  "nurse": {
+    "n": "caregiver"
+  },
+  "nuts": {
     "n": ""
   },
   "obviously": {
     "r": "clearly plainly"
   },
+  "ocean": {
+    "n": "sea"
+  },
+  "off": {
+    "n": ""
+  },
+  "offering": {
+    "n": ""
+  },
   "office": {
-    "n": "",
+    "n": "workplace",
     "v": ""
+  },
+  "officer": {
+    "n": "official"
   },
   "often": {
     "r": "frequently regularly"
@@ -835,27 +2104,113 @@
   "old": {
     "a": "aged ancient"
   },
+  "on": {
+    "n": ""
+  },
+  "once": {
+    "r": ""
+  },
+  "only": {
+    "n": ""
+  },
   "open": {
-    "v": "",
+    "v": "unlock unseal",
     "a": ""
+  },
+  "operating": {
+    "n": ""
+  },
+  "opinion": {
+    "n": "view belief"
   },
   "opportunity": {
     "n": "chance"
   },
   "order": {
     "n": "",
+    "v": "command"
+  },
+  "ordinary": {
+    "a": "common normal"
+  },
+  "other": {
+    "a": "alternative"
+  },
+  "owe": {
     "v": ""
   },
+  "owner": {
+    "n": "proprietor"
+  },
+  "packed": {
+    "n": ""
+  },
+  "page": {
+    "n": ""
+  },
   "pain": {
-    "n": "ache"
+    "n": "ache agony"
+  },
+  "paint": {
+    "v": "decorate"
+  },
+  "pair": {
+    "n": "couple duo"
+  },
+  "paper": {
+    "n": "sheet document"
+  },
+  "papers": {
+    "n": ""
+  },
+  "parent": {
+    "n": ""
+  },
+  "park": {
+    "n": "playground"
   },
   "part": {
     "n": "section portion"
   },
+  "particular": {
+    "n": ""
+  },
+  "partner": {
+    "n": "companion"
+  },
+  "party": {
+    "n": "celebration gathering"
+  },
+  "passing": {
+    "n": ""
+  },
+  "past": {
+    "n": ""
+  },
+  "path": {
+    "n": "trail track"
+  },
   "pay": {
-    "v": ""
+    "v": "",
+    "n": "wage salary",
+    "vt": ""
+  },
+  "peace": {
+    "n": "harmony calm"
+  },
+  "pen": {
+    "n": ""
+  },
+  "penny": {
+    "n": ""
   },
   "people": {
+    "n": "individuals folks"
+  },
+  "percent": {
+    "n": ""
+  },
+  "percentage": {
     "n": ""
   },
   "perfect": {
@@ -864,30 +2219,87 @@
   "perfectly": {
     "r": "flawlessly"
   },
+  "perhaps": {
+    "r": "maybe possibly"
+  },
+  "permanent": {
+    "n": "",
+    "a": "lasting"
+  },
+  "permit": {
+    "v": "allow"
+  },
   "person": {
     "n": "individual"
   },
   "personal": {
     "a": "private"
   },
+  "personnel": {
+    "n": ""
+  },
+  "phone": {
+    "n": "telephone"
+  },
+  "photo": {
+    "n": "picture photograph"
+  },
   "picture": {
     "n": "image photo",
     "v": "imagine"
   },
+  "piece": {
+    "n": "bit portion"
+  },
+  "pile": {
+    "n": "heap stack"
+  },
+  "pissed": {
+    "n": ""
+  },
   "place": {
     "n": "location spot",
-    "v": ""
+    "v": "",
+    "vt": "put set"
+  },
+  "placed": {
+    "n": ""
   },
   "plan": {
     "n": "strategy",
     "v": "intend"
   },
+  "plane": {
+    "n": "aircraft jet"
+  },
+  "plant": {
+    "v": "sow"
+  },
+  "plate": {
+    "n": "dish"
+  },
   "play": {
     "v": "",
-    "n": ""
+    "n": "",
+    "vt": "perform"
+  },
+  "player": {
+    "n": "athlete"
+  },
+  "pleasure": {
+    "n": "delight joy"
+  },
+  "poem": {
+    "n": "verse"
   },
   "point": {
     "n": ""
+  },
+  "police": {
+    "n": ""
+  },
+  "polite": {
+    "a": "courteous respectful"
   },
   "poor": {
     "a": "needy impoverished"
@@ -898,12 +2310,30 @@
   "possible": {
     "a": "feasible"
   },
+  "pour": {
+    "v": ""
+  },
   "power": {
     "n": "strength"
+  },
+  "praise": {
+    "v": "applaud commend"
+  },
+  "pray": {
+    "v": ""
+  },
+  "prefer": {
+    "v": "favor"
+  },
+  "prepare": {
+    "v": "arrange ready"
   },
   "present": {
     "v": "",
     "n": "gift"
+  },
+  "president": {
+    "n": ""
   },
   "pretend": {
     "v": ""
@@ -912,8 +2342,30 @@
     "a": "lovely attractive",
     "r": ""
   },
+  "prevent": {
+    "n": "",
+    "v": "stop hinder"
+  },
+  "price": {
+    "n": "cost"
+  },
+  "pride": {
+    "n": ""
+  },
+  "prince": {
+    "n": ""
+  },
+  "print": {
+    "v": "publish"
+  },
+  "prison": {
+    "n": "jail"
+  },
   "private": {
     "a": ""
+  },
+  "prize": {
+    "n": "award reward"
   },
   "probably": {
     "r": "likely"
@@ -921,11 +2373,21 @@
   "problem": {
     "n": "issue difficulty"
   },
+  "process": {
+    "n": "procedure"
+  },
   "product": {
     "n": ""
   },
   "program": {
     "n": ""
+  },
+  "promise": {
+    "v": "vow pledge",
+    "n": "vow pledge"
+  },
+  "propose": {
+    "v": "suggest"
   },
   "protect": {
     "v": "guard defend shield"
@@ -934,20 +2396,45 @@
     "a": ""
   },
   "prove": {
-    "v": "demonstrate"
+    "v": "demonstrate confirm"
   },
   "provide": {
     "v": "supply"
   },
   "public": {
-    "a": "",
+    "a": "communal",
+    "n": ""
+  },
+  "pull": {
+    "v": "tug drag"
+  },
+  "pulling": {
+    "n": ""
+  },
+  "punch": {
+    "v": "hit"
+  },
+  "punish": {
+    "v": "discipline penalize"
+  },
+  "purpose": {
+    "n": "aim intention"
+  },
+  "push": {
+    "v": "shove"
+  },
+  "pushing": {
     "n": ""
   },
   "put": {
-    "v": ""
+    "v": "",
+    "vt": "place set"
+  },
+  "queen": {
+    "n": "monarch"
   },
   "question": {
-    "n": "query",
+    "n": "query inquiry",
     "v": ""
   },
   "quick": {
@@ -955,7 +2442,7 @@
     "r": "quickly"
   },
   "quickly": {
-    "r": "rapidly swiftly promptly"
+    "r": "rapidly swiftly"
   },
   "quiet": {
     "a": "silent calm",
@@ -967,8 +2454,21 @@
   "quit": {
     "v": ""
   },
+  "radio": {
+    "n": ""
+  },
+  "rain": {
+    "n": "rainfall drizzle",
+    "v": "pour"
+  },
   "raise": {
     "v": "lift"
+  },
+  "range": {
+    "n": "scope"
+  },
+  "rare": {
+    "a": "uncommon scarce"
   },
   "rarely": {
     "r": "seldom"
@@ -977,7 +2477,8 @@
     "v": ""
   },
   "read": {
-    "v": ""
+    "v": "study",
+    "vt": "study peruse"
   },
   "ready": {
     "a": "prepared"
@@ -994,17 +2495,54 @@
   "reason": {
     "n": "cause motive"
   },
+  "receive": {
+    "v": "obtain get"
+  },
   "recently": {
     "r": "lately"
+  },
+  "recommend": {
+    "v": "suggest advise"
+  },
+  "red": {
+    "a": "crimson scarlet"
   },
   "reduce": {
     "v": "decrease lower lessen"
   },
+  "refuse": {
+    "v": "decline reject"
+  },
+  "reject": {
+    "v": "refuse decline"
+  },
+  "religion": {
+    "n": "faith"
+  },
+  "religious": {
+    "n": ""
+  },
+  "remain": {
+    "n": "",
+    "v": "stay"
+  },
   "remember": {
     "v": "recall recollect"
   },
+  "remote": {
+    "n": ""
+  },
   "remove": {
     "v": "delete eliminate"
+  },
+  "removed": {
+    "n": ""
+  },
+  "repair": {
+    "v": "fix mend"
+  },
+  "repeat": {
+    "v": "duplicate"
   },
   "reply": {
     "v": "respond answer"
@@ -1013,12 +2551,24 @@
     "n": "",
     "v": ""
   },
+  "reporter": {
+    "n": "journalist"
+  },
+  "respect": {
+    "v": "admire"
+  },
+  "respond": {
+    "v": "reply answer"
+  },
   "responsible": {
     "a": ""
   },
   "rest": {
-    "n": "",
+    "n": "break",
     "v": "relax"
+  },
+  "restaurant": {
+    "n": "diner eatery"
   },
   "result": {
     "n": "outcome"
@@ -1027,8 +2577,18 @@
     "v": "",
     "n": ""
   },
+  "reward": {
+    "n": "prize",
+    "v": "honor"
+  },
   "rich": {
     "a": "wealthy affluent"
+  },
+  "rid": {
+    "n": ""
+  },
+  "ride": {
+    "v": ""
   },
   "ridiculous": {
     "a": "absurd ludicrous"
@@ -1038,35 +2598,109 @@
     "n": "",
     "r": ""
   },
+  "ring": {
+    "n": "band"
+  },
+  "river": {
+    "n": "stream"
+  },
   "road": {
-    "n": "route"
+    "n": "route highway"
+  },
+  "rob": {
+    "v": ""
   },
   "role": {
     "n": ""
   },
-  "room": {
+  "roof": {
     "n": ""
   },
+  "room": {
+    "n": "chamber"
+  },
+  "rotten": {
+    "a": "spoiled"
+  },
+  "rough": {
+    "a": "coarse uneven"
+  },
+  "round": {
+    "a": "circular"
+  },
+  "rude": {
+    "a": "impolite"
+  },
+  "ruin": {
+    "v": "destroy wreck"
+  },
+  "rule": {
+    "n": "regulation"
+  },
   "run": {
-    "v": "",
-    "n": ""
+    "v": "sprint jog dash",
+    "n": "",
+    "vt": "operate manage"
+  },
+  "rush": {
+    "v": "hurry dash"
   },
   "sad": {
     "a": "unhappy sorrowful gloomy"
   },
+  "sadly": {
+    "r": "sorrowfully"
+  },
+  "sadness": {
+    "n": "sorrow grief"
+  },
   "safe": {
     "a": "secure protected"
   },
+  "salary": {
+    "n": "wage pay"
+  },
+  "same": {
+    "a": "identical"
+  },
   "save": {
-    "v": ""
+    "v": "rescue preserve"
   },
   "say": {
-    "v": ""
+    "v": "remark"
+  },
+  "saying": {
+    "n": ""
   },
   "scared": {
     "a": "frightened afraid terrified"
   },
   "school": {
+    "n": "academy"
+  },
+  "scientist": {
+    "n": "researcher"
+  },
+  "scream": {
+    "v": "shriek yell"
+  },
+  "sea": {
+    "n": "ocean"
+  },
+  "search": {
+    "v": "hunt look",
+    "n": "hunt quest"
+  },
+  "searching": {
+    "n": ""
+  },
+  "season": {
+    "n": ""
+  },
+  "seat": {
+    "n": "chair"
+  },
+  "sec": {
     "n": ""
   },
   "second": {
@@ -1074,20 +2708,72 @@
     "n": ""
   },
   "secret": {
-    "a": "hidden"
+    "a": "hidden",
+    "n": "mystery"
   },
   "see": {
-    "v": "notice"
+    "v": "notice spot"
+  },
+  "seem": {
+    "v": "appear"
+  },
+  "self": {
+    "n": ""
+  },
+  "sell": {
+    "v": ""
+  },
+  "selling": {
+    "n": ""
   },
   "send": {
-    "v": "dispatch"
+    "v": "dispatch mail"
+  },
+  "sentence": {
+    "n": ""
   },
   "serious": {
-    "a": "grave"
+    "a": "grave solemn"
+  },
+  "servant": {
+    "n": "attendant"
+  },
+  "serving": {
+    "n": ""
+  },
+  "session": {
+    "n": ""
   },
   "set": {
     "v": "",
     "n": ""
+  },
+  "shake": {
+    "v": "tremble"
+  },
+  "shaking": {
+    "n": ""
+  },
+  "shame": {
+    "n": "disgrace"
+  },
+  "shape": {
+    "n": "form"
+  },
+  "sharp": {
+    "a": "pointed keen"
+  },
+  "ship": {
+    "n": "vessel boat"
+  },
+  "shirt": {
+    "n": ""
+  },
+  "shoe": {
+    "n": ""
+  },
+  "shop": {
+    "n": "store"
   },
   "short": {
     "a": "brief"
@@ -1095,12 +2781,18 @@
   "shout": {
     "v": "yell scream"
   },
+  "shouting": {
+    "n": ""
+  },
   "show": {
     "v": "display demonstrate",
     "n": ""
   },
   "shut": {
     "v": "close"
+  },
+  "shy": {
+    "a": "timid bashful"
   },
   "sick": {
     "a": "ill unwell"
@@ -1111,6 +2803,12 @@
   "sign": {
     "v": "",
     "n": ""
+  },
+  "signal": {
+    "n": ""
+  },
+  "silence": {
+    "n": "quiet hush"
   },
   "silent": {
     "a": "quiet"
@@ -1127,11 +2825,40 @@
   "simply": {
     "r": "merely"
   },
+  "sing": {
+    "v": "perform",
+    "vt": "perform"
+  },
+  "singer": {
+    "n": "vocalist"
+  },
   "single": {
-    "a": ""
+    "a": "sole lone"
+  },
+  "sire": {
+    "n": ""
+  },
+  "sister": {
+    "n": "sibling"
+  },
+  "sit": {
+    "v": ""
+  },
+  "sitting": {
+    "n": ""
+  },
+  "size": {
+    "n": ""
   },
   "skill": {
     "n": "ability talent"
+  },
+  "sky": {
+    "n": "heavens"
+  },
+  "sleep": {
+    "v": "slumber doze",
+    "n": "slumber rest"
   },
   "slow": {
     "a": "sluggish",
@@ -1147,14 +2874,61 @@
     "a": "clever intelligent bright",
     "v": "sting"
   },
+  "smell": {
+    "n": "odor scent aroma",
+    "v": "sniff"
+  },
+  "smile": {
+    "v": "grin beam",
+    "n": "grin"
+  },
+  "smoke": {
+    "n": "fumes"
+  },
+  "smooth": {
+    "a": "even sleek"
+  },
+  "snow": {
+    "n": "snowfall"
+  },
+  "soft": {
+    "a": "gentle tender"
+  },
   "software": {
     "n": ""
   },
+  "soldier": {
+    "n": "warrior"
+  },
+  "solve": {
+    "v": "resolve"
+  },
+  "somebody": {
+    "n": ""
+  },
+  "someone": {
+    "n": ""
+  },
+  "someplace": {
+    "r": "somewhere"
+  },
+  "sometimes": {
+    "r": "occasionally"
+  },
+  "son": {
+    "n": ""
+  },
   "song": {
-    "n": "tune"
+    "n": "tune melody"
   },
   "soon": {
     "r": "shortly"
+  },
+  "sound": {
+    "n": "noise"
+  },
+  "soup": {
+    "n": "broth"
   },
   "speak": {
     "v": "talk"
@@ -1162,8 +2936,24 @@
   "special": {
     "a": "unique"
   },
+  "speed": {
+    "n": "pace velocity"
+  },
   "spend": {
+    "v": "",
+    "vt": "expend"
+  },
+  "spent": {
+    "n": ""
+  },
+  "stand": {
     "v": ""
+  },
+  "star": {
+    "n": ""
+  },
+  "stare": {
+    "v": "gaze"
   },
   "start": {
     "v": "begin commence",
@@ -1173,42 +2963,100 @@
     "n": "",
     "v": ""
   },
+  "station": {
+    "n": ""
+  },
+  "status": {
+    "n": ""
+  },
   "stay": {
     "v": "remain"
+  },
+  "stays": {
+    "n": ""
+  },
+  "steal": {
+    "v": "",
+    "vt": "swipe"
+  },
+  "stealing": {
+    "n": ""
+  },
+  "stomach": {
+    "n": "belly tummy"
+  },
+  "stone": {
+    "n": "rock"
   },
   "stop": {
     "v": "halt cease",
     "n": "halt"
   },
+  "store": {
+    "n": "shop"
+  },
+  "storm": {
+    "n": "tempest"
+  },
   "story": {
-    "n": "tale"
+    "n": "tale narrative"
   },
   "strange": {
     "a": "odd unusual peculiar"
   },
+  "stranger": {
+    "n": "outsider"
+  },
   "street": {
     "n": "road avenue"
   },
+  "stress": {
+    "n": ""
+  },
+  "strike": {
+    "v": "hit"
+  },
   "strong": {
-    "a": "powerful sturdy robust"
+    "a": "powerful sturdy"
   },
   "student": {
-    "n": "pupil"
+    "n": "pupil learner"
+  },
+  "study": {
+    "v": "examine learn"
   },
   "stupid": {
     "a": "foolish silly"
   },
+  "style": {
+    "n": "fashion"
+  },
   "subject": {
     "n": "topic"
+  },
+  "submit": {
+    "v": "send"
+  },
+  "success": {
+    "n": "triumph victory"
   },
   "suddenly": {
     "r": "abruptly unexpectedly"
   },
+  "sugar": {
+    "n": ""
+  },
   "suggest": {
     "v": "propose recommend"
   },
+  "sun": {
+    "n": ""
+  },
+  "supply": {
+    "v": "provide"
+  },
   "support": {
-    "v": ""
+    "v": "back"
   },
   "sure": {
     "a": "certain"
@@ -1216,21 +3064,65 @@
   "surprise": {
     "v": "astonish"
   },
+  "surprised": {
+    "a": "amazed astonished"
+  },
+  "sweep": {
+    "v": "brush"
+  },
+  "sweet": {
+    "a": "sugary"
+  },
+  "sweetheart": {
+    "n": ""
+  },
+  "sweetie": {
+    "n": ""
+  },
+  "swim": {
+    "v": ""
+  },
   "table": {
     "v": ""
   },
   "take": {
-    "v": ""
+    "v": "",
+    "vt": "grab seize"
   },
   "talk": {
-    "v": "speak",
+    "v": "chat speak",
     "n": "chat"
+  },
+  "talking": {
+    "n": ""
+  },
+  "tall": {
+    "a": "high towering"
+  },
+  "taste": {
+    "v": "sample",
+    "n": "flavor"
+  },
+  "tea": {
+    "n": ""
   },
   "teach": {
     "v": "instruct educate"
   },
   "teacher": {
     "n": "instructor educator tutor"
+  },
+  "team": {
+    "n": "squad crew"
+  },
+  "tear": {
+    "v": "rip"
+  },
+  "tears": {
+    "n": ""
+  },
+  "television": {
+    "n": ""
   },
   "tell": {
     "v": "inform"
@@ -1248,11 +3140,47 @@
   "text": {
     "n": ""
   },
+  "thank": {
+    "v": ""
+  },
+  "thick": {
+    "a": "dense"
+  },
+  "thief": {
+    "n": "robber burglar"
+  },
+  "thin": {
+    "a": "slim slender"
+  },
+  "thing": {
+    "n": "item object"
+  },
+  "things": {
+    "n": "items"
+  },
   "think": {
     "v": "believe"
   },
+  "thinking": {
+    "n": ""
+  },
+  "thirsty": {
+    "a": "parched"
+  },
+  "thought": {
+    "n": "idea notion"
+  },
+  "thousand": {
+    "n": ""
+  },
+  "through": {
+    "n": ""
+  },
   "throw": {
-    "v": "toss hurl"
+    "v": "toss hurl fling"
+  },
+  "ticket": {
+    "n": "pass"
   },
   "time": {
     "n": "",
@@ -1261,44 +3189,96 @@
   "tired": {
     "a": "weary exhausted"
   },
+  "today": {
+    "r": ""
+  },
+  "together": {
+    "r": "jointly"
+  },
+  "tomorrow": {
+    "r": ""
+  },
+  "too": {
+    "n": ""
+  },
   "tool": {
     "n": "instrument device"
+  },
+  "top": {
+    "n": "peak summit"
   },
   "totally": {
     "r": "entirely completely"
   },
   "touch": {
-    "v": ""
+    "v": "feel"
+  },
+  "tour": {
+    "n": "trip"
   },
   "town": {
     "n": ""
   },
+  "toy": {
+    "n": "plaything"
+  },
+  "tracking": {
+    "n": ""
+  },
+  "train": {
+    "n": ""
+  },
+  "training": {
+    "n": "instruction coaching"
+  },
+  "trash": {
+    "n": "garbage rubbish"
+  },
+  "trauma": {
+    "n": ""
+  },
   "travel": {
-    "v": "journey",
+    "v": "journey roam",
     "n": ""
   },
   "treat": {
     "v": "",
     "n": ""
   },
+  "tree": {
+    "n": ""
+  },
   "trial": {
     "n": ""
   },
   "trip": {
-    "n": "journey"
+    "n": "journey excursion"
   },
   "trouble": {
     "n": "difficulty"
   },
+  "truck": {
+    "n": "lorry"
+  },
   "true": {
-    "a": "accurate"
+    "a": "accurate genuine"
+  },
+  "trust": {
+    "v": "believe",
+    "n": "faith confidence"
+  },
+  "truth": {
+    "n": "fact reality"
   },
   "try": {
     "v": "attempt",
     "n": "attempt"
   },
+  "turkey": {
+    "n": ""
+  },
   "turn": {
-    "v": "",
+    "v": "rotate spin",
     "n": ""
   },
   "type": {
@@ -1306,10 +3286,22 @@
     "v": ""
   },
   "ugly": {
-    "a": "unattractive hideous"
+    "a": "hideous unattractive"
   },
   "understand": {
     "v": "comprehend grasp"
+  },
+  "understanding": {
+    "n": ""
+  },
+  "unit": {
+    "n": ""
+  },
+  "up": {
+    "n": ""
+  },
+  "usage": {
+    "n": ""
   },
   "use": {
     "v": "utilize employ",
@@ -1325,85 +3317,228 @@
     "a": "customary normal"
   },
   "usually": {
-    "r": "typically normally generally"
+    "r": "typically normally"
+  },
+  "vacation": {
+    "n": "holiday getaway"
+  },
+  "valuable": {
+    "a": "precious"
+  },
+  "vegetable": {
+    "n": "veggie"
+  },
+  "vehicle": {
+    "n": "automobile car"
+  },
+  "verification": {
+    "n": ""
   },
   "view": {
     "n": ""
   },
+  "village": {
+    "n": "hamlet"
+  },
   "visit": {
-    "v": ""
+    "v": "tour"
+  },
+  "visitor": {
+    "n": "guest"
   },
   "voice": {
     "n": ""
   },
   "wait": {
-    "v": ""
+    "v": "linger"
+  },
+  "wake": {
+    "v": "awaken rouse"
   },
   "walk": {
     "v": "stroll march",
     "n": "stroll"
   },
+  "wall": {
+    "n": ""
+  },
   "want": {
-    "v": "desire"
+    "v": "desire crave"
+  },
+  "wanting": {
+    "n": ""
+  },
+  "war": {
+    "n": "conflict"
   },
   "warm": {
-    "a": ""
+    "a": "toasty"
+  },
+  "warn": {
+    "v": "caution alert"
+  },
+  "warning": {
+    "n": "caution alert"
+  },
+  "wash": {
+    "v": "clean rinse"
   },
   "watch": {
-    "v": "observe",
+    "v": "observe view",
     "n": ""
   },
   "water": {
-    "v": ""
+    "v": "",
+    "n": ""
+  },
+  "wave": {
+    "v": "gesture"
   },
   "way": {
-    "n": ""
+    "n": "manner"
   },
   "weak": {
     "a": "feeble frail"
   },
+  "weapon": {
+    "n": ""
+  },
+  "wear": {
+    "v": ""
+  },
+  "weather": {
+    "n": ""
+  },
+  "wedding": {
+    "n": "marriage"
+  },
+  "week": {
+    "n": ""
+  },
   "weird": {
     "a": "strange odd bizarre"
   },
+  "welcome": {
+    "v": "greet"
+  },
   "well": {
-    "r": ""
+    "r": "properly"
+  },
+  "wet": {
+    "a": "damp soaked"
+  },
+  "wheel": {
+    "n": ""
+  },
+  "while": {
+    "n": ""
+  },
+  "whisper": {
+    "v": "murmur",
+    "n": "murmur"
+  },
+  "white": {
+    "a": "ivory"
   },
   "whole": {
     "a": "entire complete"
+  },
+  "wide": {
+    "a": "broad"
+  },
+  "wife": {
+    "n": "spouse"
+  },
+  "wild": {
+    "a": "untamed"
   },
   "willing": {
     "a": ""
   },
   "win": {
     "v": "",
-    "n": "victory"
+    "n": "victory",
+    "vt": "gain secure"
+  },
+  "wind": {
+    "n": "breeze"
+  },
+  "window": {
+    "n": "windowpane"
+  },
+  "winning": {
+    "n": ""
+  },
+  "wipe": {
+    "v": "clean"
+  },
+  "wise": {
+    "a": "sensible"
+  },
+  "wish": {
+    "v": "hope desire",
+    "n": "desire"
+  },
+  "woman": {
+    "n": "lady"
+  },
+  "wonder": {
+    "v": ""
   },
   "wonderful": {
     "a": "marvelous fantastic superb"
   },
-  "word": {
+  "wood": {
+    "n": "timber lumber"
+  },
+  "woods": {
     "n": ""
   },
+  "word": {
+    "n": "term"
+  },
   "work": {
-    "v": "",
-    "n": ""
+    "v": "labor toil",
+    "n": "task labor"
+  },
+  "worker": {
+    "n": "employee laborer"
+  },
+  "world": {
+    "n": "globe planet"
   },
   "worried": {
     "a": "anxious concerned"
   },
   "worry": {
-    "v": ""
+    "v": "",
+    "n": "concern"
+  },
+  "wound": {
+    "n": "injury"
   },
   "write": {
     "v": "compose"
+  },
+  "writer": {
+    "n": "author"
   },
   "wrong": {
     "a": "incorrect mistaken",
     "r": "",
     "n": ""
   },
+  "yard": {
+    "n": "garden"
+  },
   "year": {
     "n": ""
+  },
+  "yelling": {
+    "n": ""
+  },
+  "yellow": {
+    "a": "golden"
   },
   "young": {
     "a": "youthful",
