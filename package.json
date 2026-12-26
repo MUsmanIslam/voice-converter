@@ -11,7 +11,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "compromise": "^14.22.0",
+    "compromise": "14.22.0",
     "nuxt": "4.7.1"
   },
   "engines": {
