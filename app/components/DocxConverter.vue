@@ -1,110 +1,111 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { convertText } from '~/utils/voice'
+import { ref, computed, nextTick } from 'vue'
+import { convertDocx, type DocxResult } from '~/utils/docxEdit'
 
 // Word document converter: everything runs in the browser, the file is never uploaded to a server.
+// The file is edited in place, so tables, headings and layout stay exactly as they were.
 
 const fileName = ref('')
-const paragraphs = ref<string[]>([])
-const output = ref<string[]>([])
+const original = ref<ArrayBuffer | null>(null)
+const result = ref<DocxResult | null>(null)
 const progress = ref(0)
 const stage = ref('')
 const busy = ref(false)
 const error = ref('')
-const changed = ref(0)
-const unchanged = ref(0)
 const mode = ref<'passive' | 'active'>('passive')
-const fileInput = ref<HTMLInputElement | null>(null)
+const preview = ref<HTMLElement | null>(null)
+const showChanges = ref(false)
+const pdfBusy = ref(false)
 
-const done = computed(() => !busy.value && output.value.length > 0)
-
-const sleep = () => new Promise((r) => setTimeout(r, 0))
-
-function reset() {
-  output.value = []
-  changed.value = 0
-  unchanged.value = 0
-  error.value = ''
-}
+const done = computed(() => !busy.value && !!result.value)
+const outName = (ext: string) => fileName.value.replace(/\.docx$/i, '') + `-${mode.value}.${ext}`
 
 async function onFile(e: Event) {
   const file = (e.target as HTMLInputElement).files?.[0]
+  result.value = null
+  error.value = ''
+  original.value = null
   if (!file) return
-  reset()
-  paragraphs.value = []
   if (!/\.docx$/i.test(file.name)) {
-    error.value = 'Please pick a Word file that ends in .docx (older .doc files are not supported).'
+    error.value = 'Please pick a Word file that ends in .docx (older .doc files and PDFs are not supported).'
     return
   }
   fileName.value = file.name
-  busy.value = true
   stage.value = 'Reading the file'
   progress.value = 5
+  original.value = await file.arrayBuffer()
+  progress.value = 10
+  stage.value = 'Ready to convert'
+}
+
+async function convert(m: 'passive' | 'active') {
+  if (!original.value || busy.value) return
+  mode.value = m
+  result.value = null
+  error.value = ''
+  busy.value = true
+  stage.value = 'Converting sentences'
+  progress.value = 10
   try {
-    const buf = await file.arrayBuffer()
-    progress.value = 10
-    const mammoth: any = await import('mammoth/mammoth.browser')
-    const lib = mammoth.default ?? mammoth
-    const res = await lib.extractRawText({ arrayBuffer: buf })
-    paragraphs.value = String(res.value)
-      .split(/\n+/)
-      .map((p: string) => p.trim())
-      .filter(Boolean)
-    progress.value = 20
-    if (!paragraphs.value.length) error.value = 'No text was found in this file.'
-    stage.value = paragraphs.value.length ? 'Ready to convert' : ''
-  } catch {
-    error.value = 'This file could not be read. Please check that it is a Word .docx file.'
+    const r = await convertDocx(original.value.slice(0), m, (f) => {
+      progress.value = 10 + Math.round(f * 80)
+    })
+    stage.value = 'Preparing the preview'
+    progress.value = 92
+    result.value = r
+    await nextTick()
+    if (preview.value) {
+      const { renderAsync } = await import('docx-preview')
+      preview.value.innerHTML = ''
+      await renderAsync(new Blob([r.data]), preview.value, undefined, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: true })
+    }
+    progress.value = 100
+    stage.value = 'Done'
+  } catch (err: any) {
+    error.value = err?.message || 'This file could not be converted. Please check that it is a Word .docx file.'
     stage.value = ''
   } finally {
     busy.value = false
   }
 }
 
-async function convert(m: 'passive' | 'active') {
-  if (!paragraphs.value.length || busy.value) return
-  reset()
-  mode.value = m
-  busy.value = true
-  stage.value = 'Converting sentences'
-  const out: string[] = []
-  const total = paragraphs.value.length
-  for (let k = 0; k < total; k++) {
-    const rows = convertText(paragraphs.value[k], m)
-    for (const r of rows) (r.ok ? changed.value++ : unchanged.value++)
-    out.push(rows.map((r) => r.text).join(' '))
-    progress.value = 20 + Math.round(((k + 1) / total) * 75)
-    if (k % 5 === 0) await sleep()
-  }
-  output.value = out
-  progress.value = 100
-  stage.value = 'Done'
-  busy.value = false
-}
-
-async function download() {
-  const { Document, Packer, Paragraph, TextRun } = await import('docx')
-  const doc = new Document({
-    sections: [{ children: output.value.map((p) => new Paragraph({ children: [new TextRun(p)] })) }],
-  })
-  const blob = await Packer.toBlob(doc)
+function save(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = fileName.value.replace(/\.docx$/i, '') + `-${mode.value}.docx`
+  a.download = name
   document.body.appendChild(a)
   a.click()
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 2000)
 }
 
-const copied = ref(false)
-async function copyAll() {
+function downloadDocx() {
+  if (!result.value) return
+  save(new Blob([result.value.data], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), outName('docx'))
+}
+
+async function downloadPdf() {
+  if (!preview.value || pdfBusy.value) return
+  pdfBusy.value = true
   try {
-    await navigator.clipboard.writeText(output.value.join('\n\n'))
-    copied.value = true
+    const mod: any = await import('html2pdf.js')
+    const html2pdf = mod.default ?? mod
+    await html2pdf()
+      .set({
+        margin: 0,
+        filename: outName('pdf'),
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'], before: 'section.docx + section.docx', avoid: ['tr', 'img'] },
+      })
+      .from(preview.value)
+      .save()
   } catch {
-    copied.value = false
+    error.value = 'The PDF could not be made in this browser. You can download the Word file instead and save it as PDF from Word.'
+  } finally {
+    pdfBusy.value = false
   }
 }
 </script>
@@ -112,16 +113,18 @@ async function copyAll() {
 <template>
   <section class="card doc">
     <span class="label">Word document</span>
-    <p class="hint">Upload a .docx file and every sentence in it is converted. The file stays on your device.</p>
+    <p class="hint">
+      Upload a .docx file. Each clear active sentence is turned into passive, and everything else stays exactly as it was:
+      tables, headings, styles and layout. The file stays on your device.
+    </p>
 
     <div class="pick">
-      <input ref="fileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" @change="onFile" />
-      <span v-if="fileName" class="fname">{{ fileName }} · {{ paragraphs.length }} paragraphs</span>
+      <input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" @change="onFile" />
     </div>
 
     <div class="actions">
-      <button class="primary" :disabled="!paragraphs.length || busy" @click="convert('passive')">Convert file to passive</button>
-      <button class="secondary" :disabled="!paragraphs.length || busy" @click="convert('active')">Convert file to active</button>
+      <button class="primary" :disabled="!original || busy" @click="convert('passive')">Convert file to passive</button>
+      <button class="secondary" :disabled="!original || busy" @click="convert('active')">Convert file to active</button>
     </div>
 
     <div v-if="stage" class="progress" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
@@ -131,17 +134,26 @@ async function copyAll() {
 
     <p v-if="error" class="err">{{ error }}</p>
 
-    <div v-if="done" class="doc-out">
-      <div class="out-head">
-        <span class="label">{{ mode === 'passive' ? 'Passive voice' : 'Active voice' }} · {{ changed }} converted, {{ unchanged }} left as they were</span>
-      </div>
+    <div v-show="done" class="doc-out">
+      <p v-if="result" class="summary">
+        {{ result.converted }} sentences converted. {{ result.unchanged }} were left as they were, because they were
+        headings, table labels, already {{ mode }}, or not clear enough to change safely.
+      </p>
       <div class="actions">
-        <button class="primary" @click="download">Download .docx</button>
-        <button class="secondary" @click="copyAll">{{ copied ? 'Copied' : 'Copy text' }}</button>
+        <button class="primary" @click="downloadDocx">Download Word (.docx)</button>
+        <button class="secondary" :disabled="pdfBusy" @click="downloadPdf">{{ pdfBusy ? 'Making PDF…' : 'Download PDF' }}</button>
+        <button v-if="result?.changes.length" class="secondary" @click="showChanges = !showChanges">
+          {{ showChanges ? 'Hide' : 'Show' }} changed sentences ({{ result.changes.length }})
+        </button>
       </div>
-      <div class="preview">
-        <p v-for="(p, k) in output" :key="k">{{ p }}</p>
-      </div>
+      <ol v-if="showChanges && result" class="changes">
+        <li v-for="(c, k) in result.changes" :key="k">
+          <span class="before">{{ c.before }}</span>
+          <span class="after">{{ c.after }}</span>
+        </li>
+      </ol>
+      <span class="label prev-label">Preview</span>
+      <div class="preview-wrap"><div ref="preview" class="preview" /></div>
     </div>
   </section>
 </template>
@@ -149,13 +161,19 @@ async function copyAll() {
 <style scoped>
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 4px; }
 .pick input { font: inherit; font-size: .95rem; }
-.fname { color: var(--muted); font-size: .9rem; }
 .progress { margin-top: 14px; }
 .bar { height: 10px; background: var(--accent-2); border-radius: 999px; overflow: hidden; }
 .fill { height: 100%; background: var(--accent); transition: width .2s ease; }
 .pct { display: block; margin-top: 6px; font-size: .85rem; color: var(--muted); }
 .err { color: var(--warn); font-size: .9rem; }
 .doc-out { margin-top: 16px; }
-.preview { margin-top: 12px; max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px; background: var(--bg); }
-.preview p { margin: 10px 0; }
+.summary { margin: 0 0 6px; }
+.changes { margin: 12px 0; padding-left: 20px; font-size: .9rem; }
+.changes li { margin-bottom: 10px; }
+.changes .before { display: block; color: var(--muted); text-decoration: line-through; }
+.changes .after { display: block; }
+.prev-label { margin-top: 16px; }
+.preview-wrap { max-height: 520px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #e9ebf0; padding: 12px; }
+.preview { color: #000; }
+.preview :deep(section.docx) { background: #fff; margin: 0 auto 12px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
 </style>
