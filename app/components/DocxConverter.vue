@@ -1,18 +1,22 @@
 <script setup lang="ts">
 import { ref, computed, nextTick } from 'vue'
-import { convertDocx, type DocxResult } from '~/utils/docxEdit'
+import { convertDocx, replaceSynonymsInDocx, type DocxResult } from '~/utils/docxEdit'
 
 // Word document converter: everything runs in the browser, the file is never uploaded to a server.
 // The file is edited in place, so tables, headings and layout stay exactly as they were.
 
+type Mode = 'passive' | 'active' | 'synonyms'
+const { loadForDocuments } = useSynonymReplacer()
+
 const fileName = ref('')
+const keep = ref('')
 const original = ref<ArrayBuffer | null>(null)
 const result = ref<DocxResult | null>(null)
 const progress = ref(0)
 const stage = ref('')
 const busy = ref(false)
 const error = ref('')
-const mode = ref<'passive' | 'active'>('passive')
+const mode = ref<Mode>('passive')
 const preview = ref<HTMLElement | null>(null)
 const showChanges = ref(false)
 const pdfBusy = ref(false)
@@ -38,18 +42,22 @@ async function onFile(e: Event) {
   stage.value = 'Ready to convert'
 }
 
-async function convert(m: 'passive' | 'active') {
+async function convert(m: Mode) {
   if (!original.value || busy.value) return
   mode.value = m
   result.value = null
   error.value = ''
   busy.value = true
-  stage.value = 'Converting sentences'
+  stage.value = m === 'synonyms' ? 'Replacing words' : 'Converting sentences'
   progress.value = 10
   try {
-    const r = await convertDocx(original.value.slice(0), m, (f) => {
+    const file = original.value.slice(0)
+    const onProgress = (f: number) => {
       progress.value = 10 + Math.round(f * 80)
-    })
+    }
+    const r = m === 'synonyms'
+      ? await replaceSynonymsInDocx(file, await loadForDocuments(), { ignore: keep.value.split(/[\s,]+/).filter(Boolean) }, onProgress)
+      : await convertDocx(file, m, onProgress)
     stage.value = 'Preparing the preview'
     progress.value = 92
     result.value = r
@@ -134,7 +142,7 @@ async function downloadPdf() {
   <section class="card doc">
     <span class="label">Word document</span>
     <p class="hint">
-      Upload a .docx file. Each clear active sentence is turned into passive, and everything else stays exactly as it was:
+      Upload a .docx file, then change its voice or replace words with synonyms. Everything else stays exactly as it was:
       tables, headings, styles and layout. The file stays on your device.
     </p>
 
@@ -145,6 +153,12 @@ async function downloadPdf() {
     <div class="actions">
       <button class="primary" :disabled="!original || busy" @click="convert('passive')">Convert file to passive</button>
       <button class="secondary" :disabled="!original || busy" @click="convert('active')">Convert file to active</button>
+      <button class="secondary" :disabled="!original || busy" @click="convert('synonyms')">Replace synonyms in file</button>
+    </div>
+    <div class="keep">
+      <label for="doc-keep">Words to keep when replacing synonyms (optional)</label>
+      <input id="doc-keep" v-model="keep" type="text" placeholder="e.g. pipeline, ledger" />
+      <p class="hint">Headings, quotes, citations, the reference list and words used often in the file are always kept.</p>
     </div>
 
     <div v-if="stage" class="progress" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
@@ -155,7 +169,10 @@ async function downloadPdf() {
     <p v-if="error" class="err">{{ error }}</p>
 
     <div v-show="done" class="doc-out">
-      <p v-if="result" class="summary">
+      <p v-if="result && mode === 'synonyms'" class="summary">
+        {{ result.converted }} words replaced in {{ result.changes.length }} paragraphs. Please read the changes before you use the file.
+      </p>
+      <p v-else-if="result" class="summary">
         {{ result.converted }} sentences converted. {{ result.unchanged }} were left as they were, because they were
         headings, table labels, already {{ mode }}, or not clear enough to change safely.
       </p>
@@ -163,7 +180,7 @@ async function downloadPdf() {
         <button class="primary" @click="downloadDocx">Download Word (.docx)</button>
         <button class="secondary" :disabled="pdfBusy" @click="downloadPdf">{{ pdfBusy ? 'Making PDF…' : 'Download PDF' }}</button>
         <button v-if="result?.changes.length" class="secondary" @click="showChanges = !showChanges">
-          {{ showChanges ? 'Hide' : 'Show' }} changed sentences ({{ result.changes.length }})
+          {{ showChanges ? 'Hide' : 'Show' }} {{ mode === 'synonyms' ? 'changed paragraphs' : 'changed sentences' }} ({{ result.changes.length }})
         </button>
       </div>
       <ol v-if="showChanges && result" class="changes">
@@ -181,6 +198,10 @@ async function downloadPdf() {
 <style scoped>
 .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 4px; }
 .pick input { font: inherit; font-size: .95rem; }
+.keep { margin-top: 14px; font-size: .95rem; }
+.keep label { display: block; margin-bottom: 4px; }
+.keep input { width: 100%; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.keep .hint { margin: 6px 0 0; }
 .progress { margin-top: 14px; }
 .bar { height: 10px; background: var(--accent-2); border-radius: 999px; overflow: hidden; }
 .fill { height: 100%; background: var(--accent); transition: width .2s ease; }

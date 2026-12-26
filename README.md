@@ -11,6 +11,9 @@ pronouns (he → him), and common irregular verbs. Long or complex sentences may
 "Replace with synonyms" swaps words for synonyms that fit the sentence, keeping tense, plurals, capitals and a/an.
 Tap a highlighted word to try the next synonym. The dictionary (`app/data/thesaurus.json`) loads on first use.
 
+Word files use a shorter, stricter list (`app/data/document-synonyms.json`). Headings, quotes, citations, the reference
+list and words used often in the file are left alone.
+
 - Logic: `app/utils/synonyms.ts`. Composable: `app/composables/useSynonymReplacer.ts`.
 - To change a word's synonyms, edit `scripts/thesaurus/overrides.json`, then run
   `cd scripts/thesaurus && npm install && npm run build`. An empty string means "never replace".

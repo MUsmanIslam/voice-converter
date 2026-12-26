@@ -89,3 +89,49 @@ test('dictionary has only clean single words', () => {
     }
   }
 })
+
+// ---- Word files ----
+const { default: JSZip } = await import('jszip')
+const xmldom = (await import('@xmldom/xmldom')) as any
+const { replaceSynonymsInDocx } = await import('../app/utils/docxEdit.ts')
+const { default: careful } = await import('../app/data/document-synonyms.json', { with: { type: 'json' } })
+
+const run = (t: string, props = '') => `<w:r>${props}<w:t xml:space="preserve">${t}</w:t></w:r>`
+const para = (inner: string, style = '') => `<w:p>${style ? `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>` : ''}${inner}</w:p>`
+
+async function convertBody(body: string, ignore?: string[]) {
+  const zip = new JSZip()
+  zip.file('word/document.xml', `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`)
+  const r = await replaceSynonymsInDocx(await zip.generateAsync({ type: 'uint8array' }), createSynonymReplacer(careful as Thesaurus), { ignore }, undefined, xmldom)
+  const xml = await (await JSZip.loadAsync(r.data)).file('word/document.xml')!.async('string')
+  return { ...r, xml, text: xml.replace(/<\/w:p>/g, '\n').replace(/<[^>]+>/g, '').trim() }
+}
+
+test('Word: changes words and keeps bold, even when a word is split between runs', async () => {
+  const bold = '<w:rPr><w:b/></w:rPr>'
+  const r = await convertBody(para(run('This is a ') + run('huge', bold) + run(' step that hel') + run('ps the whole team.', bold)))
+  assert.equal(r.text, 'This is an enormous step that assists the entire team.')
+  assert.equal(r.xml.match(/<w:b\/>/g)?.length, 2)
+  assert.match(r.xml, /<w:b\/><\/w:rPr><w:t xml:space="preserve">enormous<\/w:t>/)
+  assert.equal(r.converted, 3)
+})
+
+test('Word: leaves headings, quotes, citations, code and references alone', async () => {
+  const body = [
+    para(run('We show how to build a huge and useful tool'), 'Heading1'),
+    para(run('She said “we build huge things” and left the room.')),
+    para(run('The team was there [CITE: build huge things] and (build huge, 2023) again.')),
+    para(run('The value is stored in build_huge and huge=build for them.')),
+    para(run('References')),
+    para(run('Smith, J. (2020). How to build a huge and useful thing quickly.')),
+  ].join('')
+  const r = await convertBody(body)
+  assert.equal(r.converted, 0, JSON.stringify(r.changes))
+})
+
+test('Word: keeps key terms and the words you list', async () => {
+  const line = para(run('The method was used here and it is quite huge.'))
+  assert.match((await convertBody(line)).text, /approach .* enormous/)
+  assert.match((await convertBody(line, ['method'])).text, /method .* enormous/)
+  assert.match((await convertBody(line.repeat(4))).text, /^(The method was used here and it is quite huge\.\n?){4}$/)
+})

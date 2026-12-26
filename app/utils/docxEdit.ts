@@ -2,6 +2,7 @@
 // Tables, headings, styles, images and page layout are kept exactly as they were.
 
 import JSZip from 'jszip'
+import { applyReplacements, toEdits, type createSynonymReplacer, type Edit } from './synonyms.ts'
 import { convertText } from './voice.ts'
 
 const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
@@ -96,6 +97,95 @@ export async function convertDocx(
           }
         }
       }
+    }
+    if (onProgress && k % 10 === 0) {
+      onProgress((k + 1) / paragraphs.length)
+      await new Promise((r) => setTimeout(r, 0))
+    }
+  }
+
+  zip.file('word/document.xml', new dom.XMLSerializer().serializeToString(doc))
+  const data = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' })
+  onProgress?.(1)
+  return { data, converted, unchanged, changes }
+}
+
+// ---- Synonyms ----
+
+// Change words where they stand. Each edit touches only the runs that hold it, so formatting stays.
+function editRuns(ts: Element[], edits: Edit[]) {
+  for (const e of [...edits].reverse()) {
+    let start = 0
+    let placed = false
+    for (const t of ts) {
+      const txt = t.textContent ?? ''
+      const end = start + txt.length
+      if (end > e.start && start < e.end) {
+        t.textContent = txt.slice(0, Math.max(0, e.start - start)) + (placed ? '' : e.text) + txt.slice(Math.min(txt.length, e.end - start))
+        t.setAttributeNS(XML_NS, 'xml:space', 'preserve')
+        placed = true
+      }
+      start = end
+    }
+  }
+}
+
+const KEY_TERM_USES = 4 // a word used this often in one document is treated as a key term
+const REFERENCES = /^[\d.\s]*(references|bibliography|works cited|reference list)\s*:?$/i
+
+// Quoted text, anything in brackets, and names of files, fields or code.
+const PROTECTED = /“[^”]*”|"[^"]*"|\[[^\]]*\]|\([^()]*\b(?:19|20)\d\d[a-z]?\b[^()]*\)|\S*[_/\\=<>@]\S*/g
+
+const wordsIn = (s: string) => s.toLowerCase().match(/[a-z]+(?:['’-][a-z]+)*/g) ?? []
+// Good enough to count "method" and "methods", "verify" and "verified" together.
+const rough = (w: string) => w.replace(/(ies|ied)$/, 'y').replace(/(?:es|ed|ing|s)$/, '').replace(/e$/, '')
+
+export type SynonymDocxOptions = { ignore?: string[] }
+
+/** Replace words in a Word file with synonyms. `converted` counts words, `unchanged` counts paragraphs. */
+export async function replaceSynonymsInDocx(
+  input: ArrayBuffer | Uint8Array,
+  replacer: ReturnType<typeof createSynonymReplacer>,
+  options: SynonymDocxOptions = {},
+  onProgress?: (fraction: number) => void,
+  dom: Dom = { DOMParser: (globalThis as any).DOMParser, XMLSerializer: (globalThis as any).XMLSerializer },
+): Promise<DocxResult> {
+  const zip = await JSZip.loadAsync(input)
+  const file = zip.file('word/document.xml')
+  if (!file) throw new Error('This does not look like a Word .docx file.')
+  const doc = new dom.DOMParser().parseFromString(await file.async('string'), 'application/xml')
+  const paragraphs = (Array.from(doc.getElementsByTagNameNS(W, 'p')) as Element[]).map((p) => {
+    const ts = Array.from(p.getElementsByTagNameNS(W, 't')) as Element[]
+    return { p, ts, text: ts.map((t) => t.textContent ?? '').join('') }
+  })
+
+  const uses = new Map<string, number>()
+  for (const { text } of paragraphs) for (const w of wordsIn(text)) uses.set(rough(w), (uses.get(rough(w)) ?? 0) + 1)
+  const isKeyTerm = (w: string) => (uses.get(rough(w.toLowerCase())) ?? 0) >= KEY_TERM_USES
+
+  let converted = 0
+  let unchanged = 0
+  let inReferences = false
+  const changes: DocxResult['changes'] = []
+
+  for (let k = 0; k < paragraphs.length; k++) {
+    const { p, ts, text } = paragraphs[k]!
+    if (REFERENCES.test(text.trim())) inReferences = true
+    if (text.trim()) {
+      // Short pieces are labels, table heads and captions.
+      const skip = inReferences || skipParagraph(p) || wordsIn(text).length < 5
+      const safe = [...text.matchAll(PROTECTED)].map((m) => [m.index, m.index + m[0].length] as const)
+      const found = skip ? [] : replacer.replaceWithDetails(text, { ignore: options.ignore }).replacements
+      const swaps = found
+        .filter((r) => !isKeyTerm(r.from) && !safe.some(([a, b]) => r.index < b && r.index + r.from.length > a))
+        // Don't bring in a word that already has its own meaning in this document.
+        .map((r) => ({ ...r, to: r.choices.find((c) => !isKeyTerm(c)) ?? r.from }))
+        .filter((r) => r.to !== r.from)
+      if (swaps.length) {
+        editRuns(ts, toEdits(text, swaps))
+        changes.push({ before: text.trim(), after: applyReplacements(text, swaps).trim() })
+        converted += swaps.length
+      } else unchanged++
     }
     if (onProgress && k % 10 === 0) {
       onProgress((k + 1) / paragraphs.length)

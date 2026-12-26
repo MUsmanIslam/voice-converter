@@ -17,13 +17,14 @@ const DICT = join(dirname(require.resolve('wordnet-db/package.json')), 'dict');
 const MAX_PER_POS = 6;
 const MIN_SOURCE_COUNT = 20; // how common a word must be to get an entry
 const MIN_TARGET_COUNT = 40; // how common a synonym must be to be suggested
-const MIN_SCORE = 0.2;
+const MIN_SCORE = 0.3;
+const HAND_PICKED_ONLY = 3500; // the most common words have too many meanings to choose for automatically
 
 // Not in cuss (or rated low there), but wrong to suggest unprompted.
 const BLOCKED = new Set(
   ('urinate micturate piddle puddle pee wee defecate stool fornicate copulate screw bang hump ' +
     'bastard bitch tart tramp cripple crippled retard retarded moron imbecile idiot cretin gyp jew negro ' +
-    'midget virgin oriental colored gay lame dumb psycho lunatic crazy mad fat queer fairy pansy crap damn darn ass butt prick cock dick knocker boob tit bonk fag spade').split(' ')
+    'harlot hooker psychotic loco zillion madman maniac loony lunatic grub midget virgin oriental colored gay lame dumb psycho lunatic crazy mad fat queer fairy pansy crap damn darn ass butt prick cock dick knocker boob tit bonk fag spade').split(' ')
 );
 
 const isWord = (w) => /^[a-z]{2,}$/.test(w);
@@ -33,6 +34,7 @@ const frequency = new Map();
 for (const { word, count } of require('subtlex-word-frequencies')) {
   if (word === word.toLowerCase()) frequency.set(word, count);
 }
+const mostCommon = new Set([...frequency].sort((a, b) => b[1] - a[1]).slice(0, HAND_PICKED_ONLY).map(([w]) => w));
 const freq = (w) => frequency.get(w) ?? 0;
 
 const moby = new Map();
@@ -105,7 +107,10 @@ for (const [pos, file] of Object.entries(FILES)) {
 const out = {};
 for (const [id, offsets] of sensesOf) {
   const [word, pos] = id.split('|');
-  if (freq(word) < MIN_SOURCE_COUNT) continue;
+  if (freq(word) < MIN_SOURCE_COUNT || mostCommon.has(word)) continue;
+  // Skip rare uses: "pitch" as a verb of the sky, "tin" as a verb.
+  const total = ['n', 'v', 'a', 'r'].reduce((sum, p) => sum + (senseTotal.get(`${word}|${p}`) ?? 0), 0);
+  if (senseTotal.get(id) / total < 0.35) continue;
   const scores = new Map();
   const add = (c, value) => {
     if (pos === 'n' && /[^sui]s$/.test(c)) return; // plural: would break "is"/"are"

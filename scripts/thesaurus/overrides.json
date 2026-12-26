@@ -1,4 +1,10 @@
 {
+  "able": {
+    "a": "capable"
+  },
+  "absolutely": {
+    "r": "utterly"
+  },
   "accept": {
     "v": ""
   },
@@ -8,11 +14,20 @@
   "add": {
     "v": "include"
   },
+  "admit": {
+    "v": "acknowledge confess"
+  },
+  "afraid": {
+    "a": "frightened scared"
+  },
   "agree": {
     "v": "concur"
   },
   "allow": {
     "v": "permit"
+  },
+  "almost": {
+    "r": "nearly"
   },
   "amazing": {
     "a": "astonishing incredible remarkable"
@@ -23,6 +38,15 @@
   "answer": {
     "v": "reply respond",
     "n": "reply response"
+  },
+  "apologize": {
+    "v": ""
+  },
+  "appreciate": {
+    "v": "value"
+  },
+  "approximately": {
+    "r": "roughly"
   },
   "area": {
     "n": "region zone"
@@ -40,6 +64,9 @@
   },
   "awful": {
     "a": "terrible dreadful horrible"
+  },
+  "baby": {
+    "n": "infant"
   },
   "back": {
     "n": "",
@@ -59,6 +86,9 @@
   "begin": {
     "v": "start commence"
   },
+  "beginning": {
+    "n": "start"
+  },
   "believe": {
     "v": ""
   },
@@ -68,6 +98,9 @@
   "big": {
     "a": "large huge enormous",
     "r": ""
+  },
+  "bigger": {
+    "a": "larger"
   },
   "book": {
     "v": "reserve",
@@ -93,13 +126,16 @@
     "n": "pause"
   },
   "bright": {
-    "a": "brilliant radiant vivid"
+    "a": "brilliant"
   },
   "bring": {
     "v": ""
   },
   "build": {
     "v": "construct create"
+  },
+  "building": {
+    "n": "structure"
   },
   "busy": {
     "a": "occupied"
@@ -125,6 +161,9 @@
   "career": {
     "n": "profession"
   },
+  "careful": {
+    "a": "cautious"
+  },
   "carry": {
     "v": "transport"
   },
@@ -139,6 +178,9 @@
   },
   "certain": {
     "a": "sure"
+  },
+  "certainly": {
+    "r": "surely definitely"
   },
   "change": {
     "v": "alter modify adjust",
@@ -158,6 +200,9 @@
   "child": {
     "n": "kid youngster"
   },
+  "choice": {
+    "n": "option selection"
+  },
   "choose": {
     "v": "select pick"
   },
@@ -173,7 +218,7 @@
     "v": ""
   },
   "clever": {
-    "a": "smart intelligent bright"
+    "a": "smart intelligent"
   },
   "close": {
     "v": "shut",
@@ -189,12 +234,27 @@
   "come": {
     "v": ""
   },
+  "comfortable": {
+    "a": "cozy"
+  },
   "company": {
     "n": "firm business"
   },
   "complete": {
     "v": "finish",
     "a": "entire full"
+  },
+  "completely": {
+    "r": "totally entirely"
+  },
+  "consider": {
+    "v": "contemplate"
+  },
+  "continue": {
+    "v": "proceed"
+  },
+  "conversation": {
+    "n": "discussion chat"
   },
   "cook": {
     "v": "prepare",
@@ -216,6 +276,9 @@
   "create": {
     "v": "produce make"
   },
+  "crime": {
+    "n": "offense"
+  },
   "customer": {
     "n": "client"
   },
@@ -229,8 +292,17 @@
   "dangerous": {
     "a": "hazardous risky unsafe perilous"
   },
+  "dash": {
+    "v": ""
+  },
+  "dead": {
+    "a": "deceased lifeless"
+  },
   "decide": {
     "v": "determine"
+  },
+  "decision": {
+    "n": ""
   },
   "delicious": {
     "a": "tasty flavorful"
@@ -238,11 +310,20 @@
   "describe": {
     "v": "depict portray"
   },
+  "deserve": {
+    "v": "merit"
+  },
   "desire": {
     "v": "want"
   },
+  "destroy": {
+    "v": "demolish wreck"
+  },
   "develop": {
     "v": ""
+  },
+  "difference": {
+    "n": "distinction"
   },
   "different": {
     "a": "distinct"
@@ -256,6 +337,9 @@
   "discover": {
     "v": "find uncover"
   },
+  "discuss": {
+    "v": "debate"
+  },
   "doctor": {
     "n": "physician",
     "v": ""
@@ -264,8 +348,14 @@
     "n": "hound",
     "v": ""
   },
+  "doubt": {
+    "n": "uncertainty"
+  },
   "draw": {
     "v": "sketch"
+  },
+  "dream": {
+    "v": "imagine"
   },
   "early": {
     "r": "",
@@ -277,9 +367,15 @@
   "eat": {
     "v": ""
   },
+  "empty": {
+    "a": "vacant"
+  },
   "end": {
     "v": "finish conclude",
     "n": "finish conclusion"
+  },
+  "enemy": {
+    "n": "foe opponent"
   },
   "enjoy": {
     "v": "relish savor"
@@ -290,21 +386,48 @@
   "enough": {
     "a": "sufficient"
   },
+  "entire": {
+    "a": "whole complete"
+  },
   "error": {
     "n": "mistake fault"
+  },
+  "escape": {
+    "v": "flee"
+  },
+  "especially": {
+    "r": "particularly"
   },
   "even": {
     "r": ""
   },
+  "evidence": {
+    "n": "proof"
+  },
+  "exactly": {
+    "r": "precisely"
+  },
+  "excellent": {
+    "a": "superb outstanding"
+  },
   "exciting": {
     "a": "thrilling"
+  },
+  "expect": {
+    "v": "anticipate"
   },
   "explain": {
     "v": "clarify"
   },
+  "extra": {
+    "a": "additional"
+  },
   "face": {
     "n": "",
     "v": "confront"
+  },
+  "fail": {
+    "v": ""
   },
   "famous": {
     "a": "renowned celebrated"
@@ -329,6 +452,9 @@
     "v": "battle",
     "n": "battle"
   },
+  "finally": {
+    "r": "eventually ultimately"
+  },
   "find": {
     "v": "discover locate",
     "n": ""
@@ -349,6 +475,9 @@
   },
   "food": {
     "n": "nourishment"
+  },
+  "forever": {
+    "r": "eternally"
   },
   "form": {
     "n": "",
@@ -385,7 +514,8 @@
     "n": "lass"
   },
   "give": {
-    "v": "provide offer"
+    "v": "",
+    "n": ""
   },
   "goal": {
     "n": "aim objective"
@@ -421,6 +551,9 @@
     "a": "difficult tough challenging",
     "r": ""
   },
+  "hardly": {
+    "r": "barely scarcely"
+  },
   "hate": {
     "v": "detest loathe despise",
     "n": "hatred"
@@ -442,14 +575,24 @@
     "a": "tall lofty",
     "r": ""
   },
+  "history": {
+    "n": ""
+  },
   "hold": {
-    "v": "grip"
+    "v": "",
+    "n": ""
   },
   "home": {
-    "n": "house residence"
+    "n": "house"
+  },
+  "honest": {
+    "a": "truthful sincere"
   },
   "hope": {
     "v": ""
+  },
+  "horrible": {
+    "a": "dreadful terrible awful"
   },
   "house": {
     "n": "home residence"
@@ -457,14 +600,26 @@
   "huge": {
     "a": "enormous gigantic massive immense"
   },
+  "hungry": {
+    "a": "starving famished"
+  },
   "hurt": {
     "v": "injure harm"
   },
   "idea": {
     "n": "concept notion thought"
   },
+  "imagine": {
+    "v": "picture envision"
+  },
+  "immediately": {
+    "r": "instantly promptly"
+  },
   "important": {
     "a": "significant crucial vital"
+  },
+  "impossible": {
+    "a": ""
   },
   "improve": {
     "v": "enhance"
@@ -492,10 +647,10 @@
     "n": "trip voyage"
   },
   "keep": {
-    "v": "retain maintain"
+    "v": "retain"
   },
   "kill": {
-    "v": "slay"
+    "v": ""
   },
   "kind": {
     "a": "gentle caring",
@@ -513,6 +668,9 @@
   "laugh": {
     "v": "chuckle giggle",
     "n": "chuckle giggle"
+  },
+  "lawyer": {
+    "n": "attorney"
   },
   "lazy": {
     "a": "idle sluggish"
@@ -558,15 +716,18 @@
     "v": "reside",
     "a": ""
   },
+  "lonely": {
+    "a": "lonesome"
+  },
   "long": {
     "a": "lengthy"
   },
   "look": {
-    "v": "gaze glance",
+    "v": "",
     "n": "glance glimpse"
   },
   "lose": {
-    "v": "misplace"
+    "v": ""
   },
   "loud": {
     "a": "noisy"
@@ -595,6 +756,9 @@
     "n": "",
     "v": ""
   },
+  "marry": {
+    "v": "wed"
+  },
   "match": {
     "n": "",
     "v": ""
@@ -603,7 +767,7 @@
     "n": ""
   },
   "mean": {
-    "v": "signify",
+    "v": "",
     "a": ""
   },
   "meet": {
@@ -632,12 +796,18 @@
     "n": ""
   },
   "move": {
-    "v": "shift relocate",
+    "v": "",
     "n": ""
+  },
+  "necessary": {
+    "a": "essential required"
   },
   "need": {
     "v": "require",
     "n": ""
+  },
+  "nervous": {
+    "a": "anxious uneasy"
   },
   "new": {
     "a": "fresh recent modern",
@@ -646,8 +816,14 @@
   "nice": {
     "a": "pleasant lovely kind"
   },
+  "notice": {
+    "v": "observe"
+  },
   "number": {
     "n": ""
+  },
+  "obviously": {
+    "r": "clearly plainly"
   },
   "office": {
     "n": "",
@@ -663,9 +839,15 @@
     "v": "",
     "a": ""
   },
+  "opportunity": {
+    "n": "chance"
+  },
   "order": {
     "n": "",
     "v": ""
+  },
+  "pain": {
+    "n": "ache"
   },
   "part": {
     "n": "section portion"
@@ -679,8 +861,14 @@
   "perfect": {
     "a": "flawless ideal"
   },
+  "perfectly": {
+    "r": "flawlessly"
+  },
   "person": {
     "n": "individual"
+  },
+  "personal": {
+    "a": "private"
   },
   "picture": {
     "n": "image photo",
@@ -688,7 +876,7 @@
   },
   "place": {
     "n": "location spot",
-    "v": "put"
+    "v": ""
   },
   "plan": {
     "n": "strategy",
@@ -707,6 +895,9 @@
   "popular": {
     "a": ""
   },
+  "possible": {
+    "a": "feasible"
+  },
   "power": {
     "n": "strength"
   },
@@ -714,21 +905,33 @@
     "v": "",
     "n": "gift"
   },
+  "pretend": {
+    "v": ""
+  },
   "pretty": {
     "a": "lovely attractive",
     "r": ""
+  },
+  "private": {
+    "a": ""
+  },
+  "probably": {
+    "r": "likely"
   },
   "problem": {
     "n": "issue difficulty"
   },
   "product": {
-    "n": "item"
+    "n": ""
   },
   "program": {
     "n": ""
   },
   "protect": {
     "v": "guard defend shield"
+  },
+  "proud": {
+    "a": ""
   },
   "prove": {
     "v": "demonstrate"
@@ -741,7 +944,7 @@
     "n": ""
   },
   "put": {
-    "v": "place"
+    "v": ""
   },
   "question": {
     "n": "query",
@@ -761,8 +964,14 @@
   "quietly": {
     "r": "silently softly"
   },
+  "quit": {
+    "v": ""
+  },
   "raise": {
     "v": "lift"
+  },
+  "rarely": {
+    "r": "seldom"
   },
   "reach": {
     "v": ""
@@ -776,11 +985,17 @@
   "real": {
     "a": "genuine actual"
   },
+  "realize": {
+    "v": "recognize"
+  },
   "really": {
     "r": "truly genuinely"
   },
   "reason": {
     "n": "cause motive"
+  },
+  "recently": {
+    "r": "lately"
   },
   "reduce": {
     "v": "decrease lower lessen"
@@ -798,6 +1013,9 @@
     "n": "",
     "v": ""
   },
+  "responsible": {
+    "a": ""
+  },
   "rest": {
     "n": "",
     "v": "relax"
@@ -805,8 +1023,15 @@
   "result": {
     "n": "outcome"
   },
+  "return": {
+    "v": "",
+    "n": ""
+  },
   "rich": {
     "a": "wealthy affluent"
+  },
+  "ridiculous": {
+    "a": "absurd ludicrous"
   },
   "right": {
     "a": "correct",
@@ -816,12 +1041,15 @@
   "road": {
     "n": "route"
   },
+  "role": {
+    "n": ""
+  },
   "room": {
     "n": ""
   },
   "run": {
-    "v": "sprint dash",
-    "n": "sprint"
+    "v": "",
+    "n": ""
   },
   "sad": {
     "a": "unhappy sorrowful gloomy"
@@ -830,10 +1058,13 @@
     "a": "secure protected"
   },
   "save": {
-    "v": "rescue"
+    "v": ""
   },
   "say": {
     "v": ""
+  },
+  "scared": {
+    "a": "frightened afraid terrified"
   },
   "school": {
     "n": ""
@@ -841,6 +1072,9 @@
   "second": {
     "a": "",
     "n": ""
+  },
+  "secret": {
+    "a": "hidden"
   },
   "see": {
     "v": "notice"
@@ -881,11 +1115,20 @@
   "silent": {
     "a": "quiet"
   },
+  "silly": {
+    "a": "foolish"
+  },
   "similar": {
     "a": "alike"
   },
   "simple": {
     "a": "easy plain"
+  },
+  "simply": {
+    "r": "merely"
+  },
+  "single": {
+    "a": ""
   },
   "skill": {
     "n": "ability talent"
@@ -910,6 +1153,9 @@
   "song": {
     "n": "tune"
   },
+  "soon": {
+    "r": "shortly"
+  },
   "speak": {
     "v": "talk"
   },
@@ -925,7 +1171,7 @@
   },
   "state": {
     "n": "",
-    "v": "declare"
+    "v": ""
   },
   "stay": {
     "v": "remain"
@@ -958,6 +1204,9 @@
   "suddenly": {
     "r": "abruptly unexpectedly"
   },
+  "suggest": {
+    "v": "propose recommend"
+  },
   "support": {
     "v": ""
   },
@@ -977,6 +1226,9 @@
     "v": "speak",
     "n": "chat"
   },
+  "teach": {
+    "v": "instruct educate"
+  },
   "teacher": {
     "n": "instructor educator tutor"
   },
@@ -985,6 +1237,9 @@
   },
   "terrible": {
     "a": "awful horrible dreadful"
+  },
+  "terrific": {
+    "a": "wonderful fantastic"
   },
   "test": {
     "v": "check examine",
@@ -996,6 +1251,9 @@
   "think": {
     "v": "believe"
   },
+  "throw": {
+    "v": "toss hurl"
+  },
   "time": {
     "n": "",
     "v": ""
@@ -1006,6 +1264,9 @@
   "tool": {
     "n": "instrument device"
   },
+  "totally": {
+    "r": "entirely completely"
+  },
   "touch": {
     "v": ""
   },
@@ -1014,6 +1275,13 @@
   },
   "travel": {
     "v": "journey",
+    "n": ""
+  },
+  "treat": {
+    "v": "",
+    "n": ""
+  },
+  "trial": {
     "n": ""
   },
   "trip": {
@@ -1037,6 +1305,9 @@
     "n": "kind sort",
     "v": ""
   },
+  "ugly": {
+    "a": "unattractive hideous"
+  },
   "understand": {
     "v": "comprehend grasp"
   },
@@ -1059,6 +1330,9 @@
   "view": {
     "n": ""
   },
+  "visit": {
+    "v": ""
+  },
   "voice": {
     "n": ""
   },
@@ -1071,6 +1345,9 @@
   },
   "want": {
     "v": "desire"
+  },
+  "warm": {
+    "a": ""
   },
   "watch": {
     "v": "observe",
@@ -1085,11 +1362,20 @@
   "weak": {
     "a": "feeble frail"
   },
+  "weird": {
+    "a": "strange odd bizarre"
+  },
   "well": {
     "r": ""
   },
+  "whole": {
+    "a": "entire complete"
+  },
+  "willing": {
+    "a": ""
+  },
   "win": {
-    "v": "triumph",
+    "v": "",
     "n": "victory"
   },
   "wonderful": {
@@ -1109,7 +1395,7 @@
     "v": ""
   },
   "write": {
-    "v": "compose pen"
+    "v": "compose"
   },
   "wrong": {
     "a": "incorrect mistaken",

@@ -109,20 +109,38 @@ function startsWithVowelSound(word: string): boolean {
   return /^[aeiou]/.test(w)
 }
 
-/** Put replacements into the text, changing "a" to "an" (and back) in front of them where needed. */
-export function applyReplacements(text: string, replacements: Pick<Replacement, 'from' | 'to' | 'index'>[]): string {
-  let out = ''
-  let end = 0
+type Swap = Pick<Replacement, 'from' | 'to' | 'index'>
+export type Edit = { start: number; end: number; text: string }
+
+/** The exact edits for some replacements, with "a" changed to "an" (and back) in front of them where needed. */
+export function toEdits(text: string, replacements: Swap[]): Edit[] {
+  const edits: Edit[] = []
+  let last = 0
   for (const r of replacements) {
-    let before = text.slice(end, r.index)
+    const end = r.index + r.from.length
     if (r.to !== r.from) {
-      before = before.replace(/(^|[^\p{L}\p{N}'’-])(an?)(\s+)$/iu, (_, lead, article, space) =>
-        lead + matchCase(article, startsWithVowelSound(r.to) ? 'an' : 'a') + space)
+      const m = text.slice(last, r.index).match(/(?:^|[^\p{L}\p{N}'’-])(an?)(\s+)$/iu)
+      if (m) {
+        const start = r.index - m[2]!.length - m[1]!.length
+        const article = matchCase(m[1]!, startsWithVowelSound(r.to) ? 'an' : 'a')
+        if (article !== m[1]) edits.push({ start, end: start + m[1]!.length, text: article })
+      }
+      edits.push({ start: r.index, end, text: r.to })
     }
-    out += before + r.to
-    end = r.index + r.from.length
+    last = end
   }
-  return out + text.slice(end)
+  return edits
+}
+
+/** Put replacements into the text. */
+export function applyReplacements(text: string, replacements: Swap[]): string {
+  let out = ''
+  let last = 0
+  for (const e of toEdits(text, replacements)) {
+    out += text.slice(last, e.start) + e.text
+    last = e.end
+  }
+  return out + text.slice(last)
 }
 
 export function createSynonymReplacer(thesaurus: Thesaurus) {
