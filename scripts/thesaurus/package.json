@@ -1,0 +1,14 @@
+{
+  "name": "build-thesaurus",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds app/data/thesaurus.json. Kept apart so the app never installs these packages.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "cuss": "2.2.0",
+    "moby": "1.1.2",
+    "subtlex-word-frequencies": "2.0.0",
+    "synonyms": "1.0.1",
+    "wordnet-db": "3.1.14"
+  }
+}

@@ -1,0 +1,1126 @@
+{
+  "accept": {
+    "v": ""
+  },
+  "account": {
+    "n": ""
+  },
+  "add": {
+    "v": "include"
+  },
+  "agree": {
+    "v": "concur"
+  },
+  "allow": {
+    "v": "permit"
+  },
+  "amazing": {
+    "a": "astonishing incredible remarkable"
+  },
+  "angry": {
+    "a": "furious irate annoyed"
+  },
+  "answer": {
+    "v": "reply respond",
+    "n": "reply response"
+  },
+  "area": {
+    "n": "region zone"
+  },
+  "arrive": {
+    "v": ""
+  },
+  "ask": {
+    "v": "request",
+    "n": ""
+  },
+  "attempt": {
+    "v": "try",
+    "n": "try effort"
+  },
+  "awful": {
+    "a": "terrible dreadful horrible"
+  },
+  "back": {
+    "n": "",
+    "r": "",
+    "a": ""
+  },
+  "bad": {
+    "a": "awful terrible poor",
+    "r": "badly"
+  },
+  "bag": {
+    "n": "sack"
+  },
+  "beautiful": {
+    "a": "lovely gorgeous attractive stunning"
+  },
+  "begin": {
+    "v": "start commence"
+  },
+  "believe": {
+    "v": ""
+  },
+  "benefit": {
+    "n": "advantage"
+  },
+  "big": {
+    "a": "large huge enormous",
+    "r": ""
+  },
+  "book": {
+    "v": "reserve",
+    "n": ""
+  },
+  "boring": {
+    "a": "dull tedious"
+  },
+  "boss": {
+    "n": "manager supervisor"
+  },
+  "box": {
+    "v": ""
+  },
+  "boy": {
+    "n": "lad"
+  },
+  "brave": {
+    "a": "courageous bold fearless"
+  },
+  "break": {
+    "v": "",
+    "n": "pause"
+  },
+  "bright": {
+    "a": "brilliant radiant vivid"
+  },
+  "bring": {
+    "v": ""
+  },
+  "build": {
+    "v": "construct create"
+  },
+  "busy": {
+    "a": "occupied"
+  },
+  "buy": {
+    "v": "purchase acquire",
+    "n": "bargain"
+  },
+  "call": {
+    "v": "",
+    "n": ""
+  },
+  "calm": {
+    "a": "peaceful serene tranquil"
+  },
+  "car": {
+    "n": "automobile vehicle auto"
+  },
+  "care": {
+    "n": "",
+    "v": ""
+  },
+  "career": {
+    "n": "profession"
+  },
+  "carry": {
+    "v": "transport"
+  },
+  "case": {
+    "n": ""
+  },
+  "catch": {
+    "v": "capture"
+  },
+  "cause": {
+    "v": ""
+  },
+  "certain": {
+    "a": "sure"
+  },
+  "change": {
+    "v": "alter modify adjust",
+    "n": "alteration shift"
+  },
+  "chase": {
+    "v": "pursue",
+    "n": "pursuit"
+  },
+  "cheap": {
+    "a": "inexpensive affordable"
+  },
+  "check": {
+    "v": "verify inspect examine",
+    "n": "inspection"
+  },
+  "child": {
+    "n": "kid youngster"
+  },
+  "choose": {
+    "v": "select pick"
+  },
+  "city": {
+    "n": "metropolis"
+  },
+  "clean": {
+    "a": "spotless tidy",
+    "v": "cleanse"
+  },
+  "clear": {
+    "a": "plain obvious",
+    "v": ""
+  },
+  "clever": {
+    "a": "smart intelligent bright"
+  },
+  "close": {
+    "v": "shut",
+    "a": "near",
+    "r": "near"
+  },
+  "cold": {
+    "a": "chilly frigid icy"
+  },
+  "collect": {
+    "v": "gather"
+  },
+  "come": {
+    "v": ""
+  },
+  "company": {
+    "n": "firm business"
+  },
+  "complete": {
+    "v": "finish",
+    "a": "entire full"
+  },
+  "cook": {
+    "v": "prepare",
+    "n": "chef"
+  },
+  "correct": {
+    "a": "right accurate"
+  },
+  "cost": {
+    "n": "expense price",
+    "v": ""
+  },
+  "country": {
+    "n": "nation state"
+  },
+  "cover": {
+    "v": ""
+  },
+  "create": {
+    "v": "produce make"
+  },
+  "customer": {
+    "n": "client"
+  },
+  "damage": {
+    "v": "harm",
+    "n": "harm"
+  },
+  "danger": {
+    "n": "hazard peril"
+  },
+  "dangerous": {
+    "a": "hazardous risky unsafe perilous"
+  },
+  "decide": {
+    "v": "determine"
+  },
+  "delicious": {
+    "a": "tasty flavorful"
+  },
+  "describe": {
+    "v": "depict portray"
+  },
+  "desire": {
+    "v": "want"
+  },
+  "develop": {
+    "v": ""
+  },
+  "different": {
+    "a": "distinct"
+  },
+  "difficult": {
+    "a": "hard tough challenging"
+  },
+  "dirty": {
+    "a": "filthy grubby"
+  },
+  "discover": {
+    "v": "find uncover"
+  },
+  "doctor": {
+    "n": "physician",
+    "v": ""
+  },
+  "dog": {
+    "n": "hound",
+    "v": ""
+  },
+  "draw": {
+    "v": "sketch"
+  },
+  "early": {
+    "r": "",
+    "a": ""
+  },
+  "easy": {
+    "a": "simple effortless straightforward"
+  },
+  "eat": {
+    "v": ""
+  },
+  "end": {
+    "v": "finish conclude",
+    "n": "finish conclusion"
+  },
+  "enjoy": {
+    "v": "relish savor"
+  },
+  "enormous": {
+    "a": "huge gigantic immense"
+  },
+  "enough": {
+    "a": "sufficient"
+  },
+  "error": {
+    "n": "mistake fault"
+  },
+  "even": {
+    "r": ""
+  },
+  "exciting": {
+    "a": "thrilling"
+  },
+  "explain": {
+    "v": "clarify"
+  },
+  "face": {
+    "n": "",
+    "v": "confront"
+  },
+  "famous": {
+    "a": "renowned celebrated"
+  },
+  "fast": {
+    "a": "quick rapid swift speedy",
+    "r": "quickly rapidly",
+    "v": "",
+    "n": ""
+  },
+  "fear": {
+    "n": "dread",
+    "v": "dread"
+  },
+  "feel": {
+    "v": ""
+  },
+  "feeling": {
+    "n": "emotion"
+  },
+  "fight": {
+    "v": "battle",
+    "n": "battle"
+  },
+  "find": {
+    "v": "discover locate",
+    "n": ""
+  },
+  "finish": {
+    "v": "complete conclude",
+    "n": ""
+  },
+  "fire": {
+    "v": ""
+  },
+  "fix": {
+    "v": "repair mend",
+    "n": ""
+  },
+  "follow": {
+    "v": ""
+  },
+  "food": {
+    "n": "nourishment"
+  },
+  "form": {
+    "n": "",
+    "v": ""
+  },
+  "free": {
+    "a": ""
+  },
+  "friend": {
+    "n": "companion pal buddy"
+  },
+  "full": {
+    "a": ""
+  },
+  "funny": {
+    "a": "amusing humorous hilarious"
+  },
+  "future": {
+    "n": ""
+  },
+  "gather": {
+    "v": "collect"
+  },
+  "general": {
+    "a": ""
+  },
+  "get": {
+    "v": "obtain receive acquire"
+  },
+  "gift": {
+    "n": "present"
+  },
+  "girl": {
+    "n": "lass"
+  },
+  "give": {
+    "v": "provide offer"
+  },
+  "goal": {
+    "n": "aim objective"
+  },
+  "good": {
+    "a": "great excellent fine",
+    "n": "",
+    "r": "well"
+  },
+  "great": {
+    "a": "excellent superb wonderful"
+  },
+  "group": {
+    "n": ""
+  },
+  "grow": {
+    "v": "expand"
+  },
+  "hand": {
+    "n": "",
+    "v": ""
+  },
+  "happen": {
+    "v": "occur"
+  },
+  "happiness": {
+    "n": "joy delight"
+  },
+  "happy": {
+    "a": "glad joyful cheerful delighted"
+  },
+  "hard": {
+    "a": "difficult tough challenging",
+    "r": ""
+  },
+  "hate": {
+    "v": "detest loathe despise",
+    "n": "hatred"
+  },
+  "have": {
+    "v": ""
+  },
+  "head": {
+    "n": ""
+  },
+  "hear": {
+    "v": ""
+  },
+  "help": {
+    "v": "assist aid support",
+    "n": "assistance support"
+  },
+  "high": {
+    "a": "tall lofty",
+    "r": ""
+  },
+  "hold": {
+    "v": "grip"
+  },
+  "home": {
+    "n": "house residence"
+  },
+  "hope": {
+    "v": ""
+  },
+  "house": {
+    "n": "home residence"
+  },
+  "huge": {
+    "a": "enormous gigantic massive immense"
+  },
+  "hurt": {
+    "v": "injure harm"
+  },
+  "idea": {
+    "n": "concept notion thought"
+  },
+  "important": {
+    "a": "significant crucial vital"
+  },
+  "improve": {
+    "v": "enhance"
+  },
+  "include": {
+    "v": "contain"
+  },
+  "increase": {
+    "v": "raise boost",
+    "n": "rise"
+  },
+  "information": {
+    "n": "data"
+  },
+  "interesting": {
+    "a": "fascinating intriguing engaging"
+  },
+  "job": {
+    "n": "task role"
+  },
+  "join": {
+    "v": ""
+  },
+  "journey": {
+    "n": "trip voyage"
+  },
+  "keep": {
+    "v": "retain maintain"
+  },
+  "kill": {
+    "v": "slay"
+  },
+  "kind": {
+    "a": "gentle caring",
+    "n": "type sort"
+  },
+  "know": {
+    "v": ""
+  },
+  "large": {
+    "a": "big huge massive"
+  },
+  "last": {
+    "a": ""
+  },
+  "laugh": {
+    "v": "chuckle giggle",
+    "n": "chuckle giggle"
+  },
+  "lazy": {
+    "a": "idle sluggish"
+  },
+  "lead": {
+    "v": "guide"
+  },
+  "learn": {
+    "v": ""
+  },
+  "leave": {
+    "v": "depart",
+    "n": ""
+  },
+  "letter": {
+    "n": ""
+  },
+  "life": {
+    "n": ""
+  },
+  "light": {
+    "a": "",
+    "v": "",
+    "r": "",
+    "n": ""
+  },
+  "like": {
+    "v": "enjoy"
+  },
+  "line": {
+    "n": ""
+  },
+  "list": {
+    "n": ""
+  },
+  "listen": {
+    "v": ""
+  },
+  "little": {
+    "a": "small tiny"
+  },
+  "live": {
+    "v": "reside",
+    "a": ""
+  },
+  "long": {
+    "a": "lengthy"
+  },
+  "look": {
+    "v": "gaze glance",
+    "n": "glance glimpse"
+  },
+  "lose": {
+    "v": "misplace"
+  },
+  "loud": {
+    "a": "noisy"
+  },
+  "loudly": {
+    "r": "noisily"
+  },
+  "love": {
+    "v": "adore cherish",
+    "n": "affection"
+  },
+  "low": {
+    "a": ""
+  },
+  "lucky": {
+    "a": "fortunate"
+  },
+  "main": {
+    "a": "primary principal chief"
+  },
+  "make": {
+    "v": "",
+    "n": "brand"
+  },
+  "man": {
+    "n": "",
+    "v": ""
+  },
+  "match": {
+    "n": "",
+    "v": ""
+  },
+  "matter": {
+    "n": ""
+  },
+  "mean": {
+    "v": "signify",
+    "a": ""
+  },
+  "meet": {
+    "v": ""
+  },
+  "meeting": {
+    "n": "gathering"
+  },
+  "method": {
+    "n": "technique approach"
+  },
+  "minute": {
+    "n": "",
+    "a": "tiny"
+  },
+  "mistake": {
+    "n": "error"
+  },
+  "modern": {
+    "a": "contemporary current"
+  },
+  "money": {
+    "n": "cash"
+  },
+  "mouse": {
+    "n": ""
+  },
+  "move": {
+    "v": "shift relocate",
+    "n": ""
+  },
+  "need": {
+    "v": "require",
+    "n": ""
+  },
+  "new": {
+    "a": "fresh recent modern",
+    "r": "newly"
+  },
+  "nice": {
+    "a": "pleasant lovely kind"
+  },
+  "number": {
+    "n": ""
+  },
+  "office": {
+    "n": "",
+    "v": ""
+  },
+  "often": {
+    "r": "frequently regularly"
+  },
+  "old": {
+    "a": "aged ancient"
+  },
+  "open": {
+    "v": "",
+    "a": ""
+  },
+  "order": {
+    "n": "",
+    "v": ""
+  },
+  "part": {
+    "n": "section portion"
+  },
+  "pay": {
+    "v": ""
+  },
+  "people": {
+    "n": ""
+  },
+  "perfect": {
+    "a": "flawless ideal"
+  },
+  "person": {
+    "n": "individual"
+  },
+  "picture": {
+    "n": "image photo",
+    "v": "imagine"
+  },
+  "place": {
+    "n": "location spot",
+    "v": "put"
+  },
+  "plan": {
+    "n": "strategy",
+    "v": "intend"
+  },
+  "play": {
+    "v": "",
+    "n": ""
+  },
+  "point": {
+    "n": ""
+  },
+  "poor": {
+    "a": "needy impoverished"
+  },
+  "popular": {
+    "a": ""
+  },
+  "power": {
+    "n": "strength"
+  },
+  "present": {
+    "v": "",
+    "n": "gift"
+  },
+  "pretty": {
+    "a": "lovely attractive",
+    "r": ""
+  },
+  "problem": {
+    "n": "issue difficulty"
+  },
+  "product": {
+    "n": "item"
+  },
+  "program": {
+    "n": ""
+  },
+  "protect": {
+    "v": "guard defend shield"
+  },
+  "prove": {
+    "v": "demonstrate"
+  },
+  "provide": {
+    "v": "supply"
+  },
+  "public": {
+    "a": "",
+    "n": ""
+  },
+  "put": {
+    "v": "place"
+  },
+  "question": {
+    "n": "query",
+    "v": ""
+  },
+  "quick": {
+    "a": "fast rapid swift speedy",
+    "r": "quickly"
+  },
+  "quickly": {
+    "r": "rapidly swiftly promptly"
+  },
+  "quiet": {
+    "a": "silent calm",
+    "n": "silence"
+  },
+  "quietly": {
+    "r": "silently softly"
+  },
+  "raise": {
+    "v": "lift"
+  },
+  "reach": {
+    "v": ""
+  },
+  "read": {
+    "v": ""
+  },
+  "ready": {
+    "a": "prepared"
+  },
+  "real": {
+    "a": "genuine actual"
+  },
+  "really": {
+    "r": "truly genuinely"
+  },
+  "reason": {
+    "n": "cause motive"
+  },
+  "reduce": {
+    "v": "decrease lower lessen"
+  },
+  "remember": {
+    "v": "recall recollect"
+  },
+  "remove": {
+    "v": "delete eliminate"
+  },
+  "reply": {
+    "v": "respond answer"
+  },
+  "report": {
+    "n": "",
+    "v": ""
+  },
+  "rest": {
+    "n": "",
+    "v": "relax"
+  },
+  "result": {
+    "n": "outcome"
+  },
+  "rich": {
+    "a": "wealthy affluent"
+  },
+  "right": {
+    "a": "correct",
+    "n": "",
+    "r": ""
+  },
+  "road": {
+    "n": "route"
+  },
+  "room": {
+    "n": ""
+  },
+  "run": {
+    "v": "sprint dash",
+    "n": "sprint"
+  },
+  "sad": {
+    "a": "unhappy sorrowful gloomy"
+  },
+  "safe": {
+    "a": "secure protected"
+  },
+  "save": {
+    "v": "rescue"
+  },
+  "say": {
+    "v": ""
+  },
+  "school": {
+    "n": ""
+  },
+  "second": {
+    "a": "",
+    "n": ""
+  },
+  "see": {
+    "v": "notice"
+  },
+  "send": {
+    "v": "dispatch"
+  },
+  "serious": {
+    "a": "grave"
+  },
+  "set": {
+    "v": "",
+    "n": ""
+  },
+  "short": {
+    "a": "brief"
+  },
+  "shout": {
+    "v": "yell scream"
+  },
+  "show": {
+    "v": "display demonstrate",
+    "n": ""
+  },
+  "shut": {
+    "v": "close"
+  },
+  "sick": {
+    "a": "ill unwell"
+  },
+  "side": {
+    "n": ""
+  },
+  "sign": {
+    "v": "",
+    "n": ""
+  },
+  "silent": {
+    "a": "quiet"
+  },
+  "similar": {
+    "a": "alike"
+  },
+  "simple": {
+    "a": "easy plain"
+  },
+  "skill": {
+    "n": "ability talent"
+  },
+  "slow": {
+    "a": "sluggish",
+    "v": ""
+  },
+  "slowly": {
+    "r": "gradually"
+  },
+  "small": {
+    "a": "little tiny"
+  },
+  "smart": {
+    "a": "clever intelligent bright",
+    "v": "sting"
+  },
+  "software": {
+    "n": ""
+  },
+  "song": {
+    "n": "tune"
+  },
+  "speak": {
+    "v": "talk"
+  },
+  "special": {
+    "a": "unique"
+  },
+  "spend": {
+    "v": ""
+  },
+  "start": {
+    "v": "begin commence",
+    "n": "beginning"
+  },
+  "state": {
+    "n": "",
+    "v": "declare"
+  },
+  "stay": {
+    "v": "remain"
+  },
+  "stop": {
+    "v": "halt cease",
+    "n": "halt"
+  },
+  "story": {
+    "n": "tale"
+  },
+  "strange": {
+    "a": "odd unusual peculiar"
+  },
+  "street": {
+    "n": "road avenue"
+  },
+  "strong": {
+    "a": "powerful sturdy robust"
+  },
+  "student": {
+    "n": "pupil"
+  },
+  "stupid": {
+    "a": "foolish silly"
+  },
+  "subject": {
+    "n": "topic"
+  },
+  "suddenly": {
+    "r": "abruptly unexpectedly"
+  },
+  "support": {
+    "v": ""
+  },
+  "sure": {
+    "a": "certain"
+  },
+  "surprise": {
+    "v": "astonish"
+  },
+  "table": {
+    "v": ""
+  },
+  "take": {
+    "v": ""
+  },
+  "talk": {
+    "v": "speak",
+    "n": "chat"
+  },
+  "teacher": {
+    "n": "instructor educator tutor"
+  },
+  "tell": {
+    "v": "inform"
+  },
+  "terrible": {
+    "a": "awful horrible dreadful"
+  },
+  "test": {
+    "v": "check examine",
+    "n": "trial exam"
+  },
+  "text": {
+    "n": ""
+  },
+  "think": {
+    "v": "believe"
+  },
+  "time": {
+    "n": "",
+    "v": ""
+  },
+  "tired": {
+    "a": "weary exhausted"
+  },
+  "tool": {
+    "n": "instrument device"
+  },
+  "touch": {
+    "v": ""
+  },
+  "town": {
+    "n": ""
+  },
+  "travel": {
+    "v": "journey",
+    "n": ""
+  },
+  "trip": {
+    "n": "journey"
+  },
+  "trouble": {
+    "n": "difficulty"
+  },
+  "true": {
+    "a": "accurate"
+  },
+  "try": {
+    "v": "attempt",
+    "n": "attempt"
+  },
+  "turn": {
+    "v": "",
+    "n": ""
+  },
+  "type": {
+    "n": "kind sort",
+    "v": ""
+  },
+  "understand": {
+    "v": "comprehend grasp"
+  },
+  "use": {
+    "v": "utilize employ",
+    "n": "usage"
+  },
+  "useful": {
+    "a": "helpful handy"
+  },
+  "user": {
+    "n": ""
+  },
+  "usual": {
+    "a": "customary normal"
+  },
+  "usually": {
+    "r": "typically normally generally"
+  },
+  "view": {
+    "n": ""
+  },
+  "voice": {
+    "n": ""
+  },
+  "wait": {
+    "v": ""
+  },
+  "walk": {
+    "v": "stroll march",
+    "n": "stroll"
+  },
+  "want": {
+    "v": "desire"
+  },
+  "watch": {
+    "v": "observe",
+    "n": ""
+  },
+  "water": {
+    "v": ""
+  },
+  "way": {
+    "n": ""
+  },
+  "weak": {
+    "a": "feeble frail"
+  },
+  "well": {
+    "r": ""
+  },
+  "win": {
+    "v": "triumph",
+    "n": "victory"
+  },
+  "wonderful": {
+    "a": "marvelous fantastic superb"
+  },
+  "word": {
+    "n": ""
+  },
+  "work": {
+    "v": "",
+    "n": ""
+  },
+  "worried": {
+    "a": "anxious concerned"
+  },
+  "worry": {
+    "v": ""
+  },
+  "write": {
+    "v": "compose pen"
+  },
+  "wrong": {
+    "a": "incorrect mistaken",
+    "r": "",
+    "n": ""
+  },
+  "year": {
+    "n": ""
+  },
+  "young": {
+    "a": "youthful",
+    "n": ""
+  }
+}

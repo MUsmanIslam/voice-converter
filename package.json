@@ -7,7 +7,7 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "test": "node scripts/test.ts",
+    "test": "node scripts/test.ts && node --test scripts/synonyms.test.ts",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

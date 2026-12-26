@@ -26,6 +26,15 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .copy { padding: 5px 12px; font-size: .85rem; background: var(--accent-2); color: var(--text); }
 .result { font-size: 1.2rem; margin: 4px 0 0; }
 .notes { margin: 12px 0 0; padding-left: 18px; color: var(--warn); font-size: .9rem; }
+.syn-options { margin-top: 12px; font-size: .95rem; }
+.syn-options summary { cursor: pointer; color: var(--muted); }
+.syn-options label { display: block; margin: 12px 0 4px; }
+.syn-options input[type="range"] { width: 100%; accent-color: var(--accent); }
+.syn-options input[type="text"] { width: 100%; font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.syn-result { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.swap { display: inline; padding: 1px 5px; border-radius: 6px; background: var(--accent-2); color: var(--accent); font-weight: 600; }
+.swap.same { background: transparent; color: inherit; font-weight: inherit; border-color: var(--line); }
+.syn-error { margin: 0; color: var(--warn); }
 footer { color: var(--muted); font-size: .85rem; margin-top: 24px; }
 .chip small { color: var(--muted); }
 .rules summary { cursor: pointer; font-weight: 600; }
