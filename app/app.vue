@@ -206,6 +206,8 @@ async function copyOut() {
 
     <DocxConverter />
 
+    <SimilarityChecker />
+
     <details class="card rules">
       <summary>Conversion rules for every tense</summary>
       <p class="hint">V3 = past participle (written, eaten, chased). The object becomes the subject, and the old subject moves after "by". Pronouns swap: I → me, he → him, she → her, we → us, they → them.</p>
