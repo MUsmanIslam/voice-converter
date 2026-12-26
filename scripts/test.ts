@@ -28,3 +28,19 @@ const a = [
   'The cat chased the mouse.',
 ]
 for (const s of a) { const r = toActive(s); console.log('A |', s, '=>', r.text, r.ok ? '' : '(' + (r as any).reason + ')') }
+const extra: [string, 'p' | 'a'][] = [
+  ['Credita cannot force adoption', 'p'],
+  ["The team can't finish the report today.", 'p'],
+  ["She won't sign the contract.", 'p'],
+  ["He doesn't like coffee.", 'p'],
+  ['The AI company is cooperating: it wants a defensible licensing record. Credita cannot force adoption.', 'p'],
+  ['The manager approved the budget; the team rejected the plan.', 'p'],
+  ['Adoption cannot be forced by Credita.', 'a'],
+  ['The meeting starts at 10:30 and the chef cooks dinner.', 'p'],
+]
+for (const [s, m] of extra) {
+  for (const part of s.split(/(?<=[.!?])\s+/)) {
+    const r = m === 'p' ? toPassive(part) : toActive(part)
+    console.log('X |', part, '=>', r.text, r.ok ? '' : '(' + (r as any).reason + ')')
+  }
+}

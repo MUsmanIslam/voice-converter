@@ -57,7 +57,7 @@ async function convert(m: 'passive' | 'active') {
     if (preview.value) {
       const { renderAsync } = await import('docx-preview')
       preview.value.innerHTML = ''
-      await renderAsync(new Blob([r.data]), preview.value, undefined, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: true })
+      await renderAsync(new Blob([r.data]), preview.value, undefined, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false })
     }
     progress.value = 100
     stage.value = 'Done'
@@ -85,26 +85,46 @@ function downloadDocx() {
   save(new Blob([result.value.data], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), outName('docx'))
 }
 
+// Make the PDF page by page from the preview, so tables, headings and spacing look like Word.
 async function downloadPdf() {
   if (!preview.value || pdfBusy.value) return
   pdfBusy.value = true
+  const wrap = preview.value.parentElement as HTMLElement | null
+  const oldMax = wrap?.style.maxHeight ?? ''
   try {
-    const mod: any = await import('html2pdf.js')
-    const html2pdf = mod.default ?? mod
-    await html2pdf()
-      .set({
-        margin: 0,
-        filename: outName('pdf'),
-        image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['css', 'legacy'], before: 'section.docx + section.docx', avoid: ['tr', 'img'] },
-      })
-      .from(preview.value)
-      .save()
+    const [{ jsPDF }, h2c] = await Promise.all([import('jspdf'), import('html2canvas')])
+    const html2canvas: any = (h2c as any).default ?? h2c
+    if (wrap) wrap.style.maxHeight = 'none'
+    const pages = Array.from(preview.value.querySelectorAll('section.docx')) as HTMLElement[]
+    const targets = pages.length ? pages : [preview.value]
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait', compress: true })
+    const pageW = pdf.internal.pageSize.getWidth()
+    const pageH = pdf.internal.pageSize.getHeight()
+    let first = true
+    for (const el of targets) {
+      const canvas: HTMLCanvasElement = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true, windowWidth: el.scrollWidth })
+      // One Word page can be taller than A4 here; slice it into A4-sized pieces.
+      const sliceH = Math.floor(canvas.width * (pageH / pageW))
+      for (let y = 0; y < canvas.height; y += sliceH) {
+        const h = Math.min(sliceH, canvas.height - y)
+        if (h < 20 && y > 0) break
+        const piece = document.createElement('canvas')
+        piece.width = canvas.width
+        piece.height = h
+        const ctx = piece.getContext('2d')!
+        ctx.fillStyle = '#ffffff'
+        ctx.fillRect(0, 0, piece.width, piece.height)
+        ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h)
+        if (!first) pdf.addPage()
+        first = false
+        pdf.addImage(piece.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, (h * pageW) / canvas.width)
+      }
+    }
+    pdf.save(outName('pdf'))
   } catch {
     error.value = 'The PDF could not be made in this browser. You can download the Word file instead and save it as PDF from Word.'
   } finally {
+    if (wrap) wrap.style.maxHeight = oldMax
     pdfBusy.value = false
   }
 }
