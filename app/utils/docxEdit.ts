@@ -28,6 +28,39 @@ function skipParagraph(p: Element): boolean {
   return false
 }
 
+// Change only the runs that hold changed words, so a bold lead-in like "API layer." stays bold
+// and the rest keeps its own formatting.
+function replaceRuns(ts: Element[], oldText: string, newText: string) {
+  let p = 0
+  while (p < oldText.length && p < newText.length && oldText[p] === newText[p]) p++
+  let q = 0
+  while (q < oldText.length - p && q < newText.length - p && oldText[oldText.length - 1 - q] === newText[newText.length - 1 - q]) q++
+  const from = p
+  const to = oldText.length - q
+  const middle = newText.slice(p, newText.length - q)
+  let start = 0
+  let placed = false
+  for (const t of ts) {
+    const txt = t.textContent ?? ''
+    const end = start + txt.length
+    const overlaps = end > from && start < to || (txt.length === 0 ? false : start === from && from === to)
+    if (overlaps || (!placed && start >= from && from === to)) {
+      const head = txt.slice(0, Math.max(0, from - start))
+      const tail = end > to ? txt.slice(to - start) : ''
+      t.textContent = head + (placed ? '' : middle) + tail
+      t.setAttributeNS(XML_NS, 'xml:space', 'preserve')
+      placed = true
+    }
+    start = end
+  }
+  if (!placed) {
+    // The change sits exactly at the end of the last run.
+    const t = ts[ts.length - 1]
+    t.textContent = (t.textContent ?? '') + middle
+    t.setAttributeNS(XML_NS, 'xml:space', 'preserve')
+  }
+}
+
 export async function convertDocx(
   input: ArrayBuffer | Uint8Array,
   mode: 'passive' | 'active',
@@ -54,13 +87,11 @@ export async function convertDocx(
         const rows = convertText(text, mode)
         for (const r of rows) (r.ok ? converted++ : unchanged++)
         if (rows.some((r) => r.ok)) {
-          const out = rows.map((r) => r.text).join(' ')
+          let out = rows.map((r) => r.text).join(' ')
+          // Keep the paragraph's own ending: no full stop added where it had none (table cells, list items).
+          if (!/[.!?:;]$/.test(text.trim()) && out.endsWith('.')) out = out.slice(0, -1)
           if (out !== text.trim()) {
-            // Put the new text in the first run and empty the others, so the
-            // paragraph keeps its style and place in the document.
-            ts[0].textContent = out
-            ts[0].setAttributeNS(XML_NS, 'xml:space', 'preserve')
-            for (const t of ts.slice(1)) t.textContent = ''
+            replaceRuns(ts, text, text.match(/^\s*/)![0] + out + text.match(/\s*$/)![0])
             changes.push({ before: text.trim(), after: out })
           }
         }

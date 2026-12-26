@@ -513,6 +513,8 @@ function passiveClause(words: string[]): Result {
   if (subj.np.words.length === 1 && ['this', 'that', 'these', 'those'].includes(subj.np.words[0].toLowerCase())) {
     return { ok: false, text: sentence.trim(), reason: 'A sentence that starts with "this" or "that" reads better as it is.' }
   }
+  // "Changing any past entry breaks the hash": an -ing subject reads badly after "by".
+  if (!subj.np.pronoun && /ing$/i.test(subj.np.words[0]) && !COMMON_NOUNS.has(subj.np.words[0].toLowerCase())) return { ok: false, text: sentence.trim(), reason: 'The subject is an action ("changing ..."), so it was left as it is.' }
   if (!subj.np.pronoun && !phraseOk(subj.np.words, 'subject')) return { ok: false, text: sentence.trim(), reason: 'Could not find a clear subject.' }
 
   // "The boy who stole the bike broke the window": keep "who stole the bike" with the subject.
@@ -603,6 +605,10 @@ function passiveClause(words: string[]): Result {
   if (r0 === 'by' && !/^[A-Z0-9]/.test(rest[1] ?? '')) return { ok: false, text: sentence.trim(), reason: 'Left as it is: it already has a "by" phrase.' }
   if (isAux(r0) || r0 === 'cannot' || (verbOnly(r0) && !/ing$/.test(r0))) return { ok: false, text: sentence.trim(), reason: 'Could not find a clear object.' }
   if (rest.some((w, k) => k < rest.length - 1 && CONJ.has(w.toLowerCase()) && rest[k - 1] !== ',' && isVerbish(rest[k + 1]))) return { ok: false, text: sentence.trim(), reason: 'Two verbs share one subject here, so it was left as it is.' }
+  // "An AI company will connect Credita to its pipeline": after the swap "its" would point to the wrong noun.
+  if (!subj.np.pronoun && rest.some((w) => ['its', 'their', 'his'].includes(w.toLowerCase()))) return { ok: false, text: sentence.trim(), reason: 'A word like "its" or "their" would point to the wrong noun, so it was left as it is.' }
+  // "exposes a query endpoint for chatbots and management endpoints for the dashboard": the object is split by "and".
+  if (rest.some((w, k) => k > 0 && ['and', 'or'].includes(w.toLowerCase()) && rest[k - 1] !== ',' && !looksLikeClause(rest.slice(k + 1)))) return { ok: false, text: sentence.trim(), reason: 'The object is split by "and", so it was left as it is.' }
   let objNp = obj.np
   // "the mouse that ate the cheese": the relative clause stays with its noun.
   if (rest.length && REL.has(rest[0].toLowerCase()) && !objNp.pronoun) {
@@ -781,6 +787,8 @@ function passiveRelative(words: string[]): string | null {
     const long = comma > 0 ? comma : words.length
     const byAgent = new RegExp(`\\bby ${S2O[pron]}\\b`)
     for (const end of long > short && !after.slice(0, long - short).some((w) => isAux(w.toLowerCase()) || verbOnly(w.toLowerCase())) ? [long, short] : [short]) {
+      const tail = words.slice(end)
+      if (tail.some((w, k) => k > 0 && ['and', 'or'].includes(w.toLowerCase()) && tail[k - 1] !== ',' && !looksLikeClause(tail.slice(k + 1)))) continue
       const res = passiveClause([pron, ...words.slice(r + 1, end)])
       if (!res.ok || !byAgent.test(res.text)) continue
       const text = join([res.text.replace(byAgent, '')])
