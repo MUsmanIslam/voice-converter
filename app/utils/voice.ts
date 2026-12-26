@@ -87,7 +87,7 @@ const STOP_WORDS = new Set(
   `in on at with to from for into onto under over near behind beside between through during after before
   since until about across along around against without by yesterday today tonight tomorrow now
   every last next quickly slowly carefully happily loudly quietly well badly again already often always
-  and but or because when while if so then here there daily weekly`.split(/\s+/).filter(Boolean),
+  and but or because when while if so then here there daily weekly once twice therefore however`.split(/\s+/).filter(Boolean),
 )
 
 const REL = new Set(['that', 'which', 'who'])
@@ -117,9 +117,13 @@ function conj(w: string): Conj | null {
 
 let CTX_VERBS = new Set<string>()
 let CTX_COMMON_PLURALS = new Set<string>()
+let CTX_SEEN = new Set<string>()
+let CTX_NOUNISH = new Set<string>()
 function setContext(words: string[]) {
   CTX_VERBS = new Set()
   CTX_COMMON_PLURALS = new Set()
+  CTX_SEEN = new Set()
+  CTX_NOUNISH = new Set()
   try {
     const terms = nlp(words.join(' ')).terms().json() as any[]
     for (const t of terms) {
@@ -127,6 +131,11 @@ function setContext(words: string[]) {
       const tags: string[] = term?.tags ?? []
       if (tags.includes('Verb') && !tags.includes('Copula') && !tags.includes('Modal') && !tags.includes('Auxiliary')) {
         CTX_VERBS.add(String(term.normal ?? t.text).toLowerCase())
+      }
+      const norm = String(term?.normal ?? t.text).toLowerCase()
+      CTX_SEEN.add(norm)
+      if (['Noun', 'Pronoun', 'ProperNoun', 'Acronym', 'Adjective', 'Value', 'Determiner', 'Possessive'].some((x) => tags.includes(x))) {
+        CTX_NOUNISH.add(norm)
       }
       if (tags.includes('Plural') && !tags.includes('ProperNoun') && !tags.includes('Acronym')) {
         CTX_COMMON_PLURALS.add(String(term.normal ?? t.text).toLowerCase())
@@ -215,7 +224,7 @@ function verbReadings(w: string): { base: string; form: VerbForm }[] {
   if (w in PP_TO_BASE) out.push({ base: PP_TO_BASE[w], form: 'pp' })
   const g = baseFromIng(w)
   if (g && VERBS.has(g)) out.push({ base: g, form: 'ing' })
-  if (out.length === 0 && CTX_VERBS.has(w)) {
+  if (out.length === 0 && CTX_VERBS.has(w) && !/(er|or)s$/.test(w)) {
     const c = conj(w)
     if (c?.Infinitive) {
       VERBS.add(c.Infinitive)
@@ -227,10 +236,72 @@ function verbReadings(w: string): { base: string; form: VerbForm }[] {
   return out
 }
 
+// A base-form verb after "will", "can", "does" etc.
+function knownBase(w: string): string | null {
+  if (VERBS.has(w)) return w
+  if (CTX_VERBS.has(w)) {
+    const c = conj(w)
+    const b = c?.Infinitive ?? w
+    VERBS.add(b)
+    return b
+  }
+  return null
+}
+
+function isAux(lw: string) {
+  return MODALS.has(lw) || BE.has(lw) || ['has', 'have', 'had', 'do', 'does', 'did'].includes(lw)
+}
+
+// When compromise has tagged the sentence, trust its verb/noun decision.
+function ctxSaysNotVerb(lw: string) {
+  return CTX_SEEN.has(lw) && !CTX_VERBS.has(lw)
+}
+
 function isVerbish(w: string): boolean {
   const lw = w.toLowerCase()
-  return MODALS.has(lw) || BE.has(lw) || ['has', 'have', 'had', 'do', 'does', 'did'].includes(lw) ||
-    verbReadings(lw).some((r) => r.form !== 'ing')
+  if (isAux(lw)) return true
+  if (ctxSaysNotVerb(lw)) return false
+  return verbReadings(lw).some((r) => r.form !== 'ing')
+}
+
+// Verbs that do not take a passive ("It has two parts" -> not "Two parts are had by it").
+const NO_PASSIVE = new Set('be become seem remain get have lack resemble cost weigh equal fit suit contain'.split(' '))
+const WH = new Set('how what why whether where when who whom which that if'.split(' '))
+
+// The first word of a clause must be able to start a subject.
+function subjectStartOk(words: string[]): boolean {
+  const lw = (words[0] ?? '').toLowerCase()
+  if (!lw || lw === ',' ) return false
+  if (SUBJ_PRONOUNS.includes(lw) || DETERMINERS.has(lw) || COMMON_NOUNS.has(lw) || lw.startsWith('__p')) return true
+  if (['to', 'only', 'not', 'also', 'just', 'then', 'there', 'here'].includes(lw)) return false
+  if (CTX_SEEN.has(lw) && !CTX_NOUNISH.has(lw)) return false
+  if (/^\d+(\.\d+)*$/.test(lw)) return false
+  return true
+}
+
+const PREPS = new Set('of in on at with to from for by per into onto about over under'.split(' '))
+
+function verbOnly(lw: string) {
+  return CTX_VERBS.has(lw) && !CTX_NOUNISH.has(lw)
+}
+
+// A noun phrase we are about to move must look like one, or we leave the sentence alone.
+function phraseOk(words: string[], role: 'subject' | 'object'): boolean {
+  if (!words.length) return false
+  const first = words[0].toLowerCase()
+  if (['only', 'as', 'not', 'also', 'just', 'is', 'are', 'was', 'were', 'be', 'to'].includes(first)) return false
+  const isPron = SUBJ_PRONOUNS.includes(first) || OBJ_PRONOUNS.includes(first)
+  if (!isPron && !DETERMINERS.has(first) && !first.startsWith('__p') && CTX_SEEN.has(first) && !CTX_NOUNISH.has(first)) return false
+  for (const w of words) {
+    const lw = w.toLowerCase()
+    if (lw.startsWith('__p')) continue
+    if (/[“”"]/.test(w)) return false
+    if (verbOnly(lw) && !(/(ed|ing|en)$/.test(lw) && w !== words[words.length - 1])) return false
+    if (role === 'subject' && STOP_WORDS.has(lw) && lw !== 'and' && !PREPS.has(lw)) return false
+  }
+  const last = words[words.length - 1].toLowerCase()
+  if (PREPS.has(last)) return false
+  return true
 }
 
 // ---------- noun phrases ----------
@@ -256,12 +327,15 @@ function readSubject(words: string[], i: number): { np: NP; next: number } | nul
   const lw = w.toLowerCase()
   if (SUBJ_PRONOUNS.includes(lw)) return { np: { words: [w], pronoun: lw, proper: lw === 'i' }, next: i + 1 }
   let j = i
+  if (['this', 'that', 'these', 'those'].includes(lw) && i + 1 < words.length && isVerbish(words[i + 1])) {
+    return { np: { words: [w], proper: false }, next: i + 1 }
+  }
   if (DETERMINERS.has(lw)) {
     j = i + 1
     // need at least one word after the determiner before the verb
     if (j >= words.length) return null
     j++
-    while (j < words.length && !isVerbish(words[j]) && words[j].toLowerCase() !== 'and' && !REL.has(words[j].toLowerCase())) j++
+    while (j < words.length && words[j] !== ',' && !isVerbish(words[j]) && words[j].toLowerCase() !== 'and' && !REL.has(words[j].toLowerCase())) j++
     // "The cat and the dog chased..."
     if (j < words.length && words[j].toLowerCase() === 'and') {
       const more = readSubject(words, j + 1)
@@ -281,7 +355,7 @@ function readSubject(words: string[], i: number): { np: NP; next: number } | nul
   }
   // bare plural noun etc: "Dogs chase cats"
   j = i + 1
-  while (j < words.length && !isVerbish(words[j]) && !REL.has(words[j].toLowerCase())) j++
+  while (j < words.length && words[j] !== ',' && !isVerbish(words[j]) && !REL.has(words[j].toLowerCase())) j++
   return { np: { words: words.slice(i, j), proper: false }, next: j }
 }
 
@@ -298,7 +372,11 @@ function readObject(words: string[], i: number, pronouns: string[]): { np: NP; n
   if (isCap(w) && !DETERMINERS.has(lw)) {
     while (j < words.length && isCap(words[j])) j++
   } else {
-    while (j < words.length && !STOP_WORDS.has(words[j].toLowerCase()) && !DETERMINERS.has(words[j].toLowerCase()) && !REL.has(words[j].toLowerCase())) j++
+    while (
+      j < words.length && words[j] !== ',' && words[j] !== ':' && !STOP_WORDS.has(words[j].toLowerCase()) &&
+      !(DETERMINERS.has(words[j].toLowerCase()) && words[j - 1].toLowerCase() !== 'of') && !REL.has(words[j].toLowerCase()) &&
+      !(/ing$/.test(words[j].toLowerCase()) && CTX_VERBS.has(words[j].toLowerCase()) && j + 1 < words.length && !STOP_WORDS.has(words[j + 1].toLowerCase()) && words[j + 1] !== ',')
+    ) j++
   }
   let np: NP = { words: words.slice(i, j), proper: isCap(w) && !DETERMINERS.has(lw) }
   if (j < words.length && words[j].toLowerCase() === 'and') {
@@ -307,6 +385,17 @@ function readObject(words: string[], i: number, pronouns: string[]): { np: NP; n
       np = { words: [...np.words, 'and', ...more.np.words], proper: false }
       j = more.next
     }
+  }
+  // Lists: "use cases, the user interface, and the tools"
+  while (j < words.length && words[j] === ',') {
+    let k = j + 1
+    const conjWord = ['and', 'or'].includes((words[k] ?? '').toLowerCase()) ? words[k] : ''
+    if (conjWord) k++
+    if (k >= words.length || looksLikeClause(words.slice(k))) break
+    const more = readObject(words, k, pronouns)
+    if (!more || more.next === k) break
+    np = { words: [...np.words, ',', ...(conjWord ? [conjWord] : []), ...more.np.words], proper: false }
+    j = more.next
   }
   return { np, next: j }
 }
@@ -317,7 +406,8 @@ function isPlural(np: NP): boolean {
   const first = np.words[0].toLowerCase()
   if (['these', 'those', 'many', 'several', 'some', 'two', 'three', 'four', 'five'].includes(first)) return true
   if (['a', 'an', 'this', 'that', 'every', 'each', 'one'].includes(first)) return false
-  const last = np.words[np.words.length - 1].toLowerCase()
+  const real = np.words.filter((w) => !w.toLowerCase().startsWith('__p') && w !== ',')
+  const last = (real[real.length - 1] ?? np.words[np.words.length - 1]).toLowerCase()
   const irregularPlural = ['people', 'children', 'men', 'women', 'mice', 'feet', 'teeth', 'geese', 'police']
   if (irregularPlural.includes(last)) return true
   return /[^s]s$/.test(last) && !/(ss|us|is)$/.test(last)
@@ -353,7 +443,7 @@ function capitalize(s: string) {
 }
 
 function join(parts: string[]) {
-  return parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()
+  return parts.filter(Boolean).join(' ').replace(/\s+/g, ' ').replace(/\s+([,;:])/g, '$1').trim()
 }
 
 // Skip over a relative clause that starts at i ("that uses LLMs", "who wrote the book",
@@ -362,10 +452,14 @@ function skipRelative(words: string[], i: number): number {
   const lw = (k: number) => (words[k] ?? '').toLowerCase()
   let j = i + 1
   // object relative: "the book that he wrote"
-  const inner = readSubject(words, j)
-  if (inner && inner.next < words.length && !isVerbish(words[j]) && isVerbish(words[inner.next])) j = inner.next
+  let q = j
+  while (q < words.length && q - j < 6 && words[q] !== ',' && !isVerbish(words[q])) q++
+  if (q > j && q < words.length && isVerbish(words[q])) j = q
   const aux = new Set([...MODALS, ...BE, 'has', 'have', 'had', 'do', 'does', 'did', 'not', 'be', 'been', 'being'])
-  while (j < words.length && aux.has(lw(j))) j++
+  let lastAux = ''
+  while (j < words.length && aux.has(lw(j))) { lastAux = lw(j); j++ }
+  // "the finding that LLM attribution is often unreliable": a "be" clause runs to the end
+  if (['is', 'are', 'was', 'were', 'be', 'been', 'am'].includes(lastAux) && !(j < words.length && isVerbish(words[j]))) return words.length
   if (j < words.length && isVerbish(words[j])) j++
   const obj = readObject(words, j, OBJ_PRONOUNS)
   if (obj && j > i + 1) {
@@ -388,20 +482,23 @@ type Tense =
 export type Result = { ok: true; text: string } | { ok: false; text: string; reason: string }
 
 function splitPunct(sentence: string): { body: string; punct: string } {
-  const m = sentence.trim().match(/^(.*?)([.!?]*)$/s)
-  const body = (m?.[1] ?? sentence).trim().replace(/,/g, '')
+  const m = sentence.trim().match(/^(.*?)([.!?:]*)$/s)
+  const body = (m?.[1] ?? sentence).trim()
   const punct = m?.[2] || '.'
-  return { body, punct: punct.includes('?') ? '?' : punct.includes('!') ? '!' : '.' }
+  return { body, punct: punct.includes('?') ? '?' : punct.includes('!') ? '!' : punct.includes(':') ? ':' : '.' }
 }
 
 function passiveClause(words: string[]): Result {
-  const sentence = words.join(' ')
+  const sentence = join(words)
   if (words.length < 3) return { ok: false, text: sentence.trim(), reason: 'This sentence has no object, so it cannot be made passive.' }
+  if (!subjectStartOk(words)) return { ok: false, text: sentence.trim(), reason: 'Could not find the subject.' }
 
   const subj = readSubject(words, 0)
   if (!subj) return { ok: false, text: sentence.trim(), reason: 'Could not find the subject.' }
   let i = subj.next
   const lw = (k: number) => (words[k] ?? '').toLowerCase()
+
+  if (!subj.np.pronoun && !phraseOk(subj.np.words, 'subject')) return { ok: false, text: sentence.trim(), reason: 'Could not find a clear subject.' }
 
   // "The boy who stole the bike broke the window": keep "who stole the bike" with the subject.
   if (REL.has(lw(i))) {
@@ -423,8 +520,13 @@ function passiveClause(words: string[]): Result {
 
   if (MODALS.has(lw(i))) {
     modal = lw(i); i++; takeNot()
-    if (lw(i) === 'have') { i++; base = baseFromPP(lw(i)); tense = 'modalPerfect'; i++ }
-    else { base = VERBS.has(lw(i)) ? lw(i) : null; tense = 'modal'; i++ }
+    if (lw(i) === 'have') {
+      i++
+      const w = lw(i)
+      base = w in PP_TO_BASE || CTX_VERBS.has(w) ? baseFromPP(w) : null
+      tense = 'modalPerfect'; i++
+    }
+    else { base = knownBase(lw(i)); tense = 'modal'; i++ }
   } else if (BE.has(lw(i))) {
     const be = lw(i); i++; takeNot()
     base = baseFromIng(lw(i))
@@ -439,18 +541,22 @@ function passiveClause(words: string[]): Result {
       base = baseFromPP(lw(i)); i++
       tense = h === 'had' ? 'pastPerfect' : 'presentPerfect'
     } else {
-      base = 'have'; tense = h === 'had' ? 'past' : 'present'; i++
+      return { ok: false, text: sentence.trim(), reason: '"Have" (owning something) has no passive form.' }
     }
   } else if (lw(i) === 'do' || lw(i) === 'does' || lw(i) === 'did') {
     const d = lw(i); i++; takeNot()
-    base = VERBS.has(lw(i)) ? lw(i) : null; i++
+    base = knownBase(lw(i)); i++
     tense = d === 'did' ? 'past' : 'present'
   } else {
-    const r = verbReadings(lw(i))
+    const r = ctxSaysNotVerb(lw(i)) ? [] : verbReadings(lw(i))
     const pick = r.find((x) => x.form === 'past') ?? r.find((x) => x.form === 's') ?? r.find((x) => x.form === 'base')
     if (pick) {
       base = pick.base
       tense = pick.form === 'past' ? 'past' : 'present'
+      // "Sections 3.10 to 3.12 cover use cases": "cover" or "use"? Too unsure, leave it.
+      if (pick.form === 'base' && i > 0 && VERBS.has(lw(i - 1)) && !subj.np.pronoun) {
+        return { ok: false, text: sentence.trim(), reason: 'Not sure which word is the verb, so it was left as it is.' }
+      }
       // "read", "put", "cut": same form for present and past; assume past
       if (pick.form === 'base' && r.some((x) => x.form === 'past') && !isPlural(subj.np) && subj.np.pronoun !== 'i' && subj.np.pronoun !== 'you') tense = 'past'
       i++
@@ -458,14 +564,30 @@ function passiveClause(words: string[]): Result {
   }
 
   if (!base || !tense) return { ok: false, text: sentence.trim(), reason: 'Could not find the main verb.' }
+  if (NO_PASSIVE.has(base)) return { ok: false, text: sentence.trim(), reason: `"${base}" has no passive form.` }
+  if (WH.has(lw(i))) return { ok: false, text: sentence.trim(), reason: 'The object is a whole clause ("how ...", "what ..."), so it was left as it is.' }
 
   const obj = readObject(words, i, OBJ_PRONOUNS)
   if (!obj) return { ok: false, text: sentence.trim(), reason: 'This verb has no object, so it cannot be made passive.' }
+  while (!obj.np.pronoun && ['of', 'about'].includes((words[obj.next] ?? '').toLowerCase())) {
+    const more = readObject(words, obj.next + 1, OBJ_PRONOUNS)
+    if (!more) break
+    obj.np = { ...obj.np, words: [...obj.np.words, words[obj.next], ...more.np.words] }
+    obj.next = more.next
+  }
+  if (obj.np.words.includes(':')) return { ok: false, text: sentence.trim(), reason: 'Left as it is because of the colon.' }
+  if (!obj.np.pronoun && !phraseOk(obj.np.words, 'object')) return { ok: false, text: sentence.trim(), reason: 'Could not find a clear object.' }
   let rest = words.slice(obj.next)
+  const r0 = (rest[0] ?? '').toLowerCase()
+  if (r0 === 'by' && !/^[A-Z0-9]/.test(rest[1] ?? '')) return { ok: false, text: sentence.trim(), reason: 'Left as it is: it already has a "by" phrase.' }
+  if (isAux(r0) || r0 === 'cannot' || (verbOnly(r0) && !/ing$/.test(r0))) return { ok: false, text: sentence.trim(), reason: 'Could not find a clear object.' }
+  if (rest.some((w, k) => k < rest.length - 1 && CONJ.has(w.toLowerCase()) && rest[k - 1] !== ',' && isVerbish(rest[k + 1]))) return { ok: false, text: sentence.trim(), reason: 'Two verbs share one subject here, so it was left as it is.' }
   let objNp = obj.np
   // "the mouse that ate the cheese": the relative clause stays with its noun.
   if (rest.length && REL.has(rest[0].toLowerCase()) && !objNp.pronoun) {
-    const end = skipRelative(words, obj.next)
+    if (skipRelative(words, obj.next) <= obj.next + 1) return { ok: false, text: sentence.trim(), reason: 'Could not read the "that / which / who" part.' }
+    const comma = words.indexOf(',', obj.next)
+    const end = comma > 0 ? comma : words.length
     objNp = { ...objNp, words: [...objNp.words, ...words.slice(obj.next, end)] }
     rest = words.slice(end)
   }
@@ -487,7 +609,7 @@ function passiveClause(words: string[]): Result {
 
   const agent = 'by ' + npText(lowerFirstIfCommon(subj.np), 'object', false)
   // Put "by ..." right after the verb, unless the rest is a second object ("given a book").
-  const restStartsWithNoun = rest.length > 0 && !STOP_WORDS.has(rest[0].toLowerCase())
+  const restStartsWithNoun = rest.length > 0 && rest[0] !== ',' && !STOP_WORDS.has(rest[0].toLowerCase()) && !rest[0].toLowerCase().startsWith('__p')
   const subjText = npText(newSubj, 'subject', true)
   const parts = restStartsWithNoun
     ? [subjText, ...verb, ...rest, agent]
@@ -498,7 +620,8 @@ function passiveClause(words: string[]): Result {
 // ---------- passive -> active ----------
 
 function activeClause(words: string[]): Result {
-  const sentence = words.join(' ')
+  const sentence = join(words)
+  if (!subjectStartOk(words)) return { ok: false, text: sentence.trim(), reason: 'Could not find the subject.' }
   const lw = (k: number) => (words[k] ?? '').toLowerCase()
 
   const subj = readSubject(words, 0)
@@ -592,6 +715,7 @@ function activeClause(words: string[]): Result {
 // ---------- longer sentences ----------
 
 function looksLikeClause(words: string[]): boolean {
+  if (!subjectStartOk(words)) return false
   const s = readSubject(words, 0)
   if (!s || s.next >= words.length) return false
   let i = s.next
@@ -623,9 +747,13 @@ function passiveRelative(words: string[]): string | null {
     const rp = words[r].toLowerCase()
     if (!REL.has(rp) || !isVerbish(words[r + 1])) continue
     const ante = words[r - 1]
+    const al = ante.toLowerCase()
+    if (ante === ',' || CTX_VERBS.has(al) || (CTX_SEEN.has(al) && !CTX_NOUNISH.has(al)) || PREPS.has(al)) continue
     const plural = isPlural({ words: [ante], proper: false })
     const pron = rp === 'who' ? (plural ? 'they' : 'he') : plural ? 'they' : 'it'
     const end = skipRelative(words, r)
+    const after = words.slice(end)
+    if (after.some((w, k) => k < after.length - 1 && CONJ.has(w.toLowerCase()) && isVerbish(after[k + 1]))) continue
     const res = passiveClause([pron, ...words.slice(r + 1, end)])
     if (!res.ok) continue
     const byAgent = new RegExp(`\\bby ${S2O[pron]}\\b`)
@@ -661,12 +789,13 @@ function convertWords(words: string[], mode: 'passive' | 'active'): Result {
   // Compound sentences: "She cooked dinner and he washed the dishes."
   for (let k = 1; k < words.length - 1; k++) {
     if (!CONJ.has(words[k].toLowerCase())) continue
-    const left = words.slice(0, k)
+    const comma = words[k - 1] === ','
+    const left = words.slice(0, comma ? k - 1 : k)
     const right = words.slice(k + 1)
-    if (looksLikeClause(left) && looksLikeClause(right)) {
+    if (left.length && looksLikeClause(left) && looksLikeClause(right)) {
       const L = convertWords(left, mode)
       const R = convertWords(right, mode)
-      const text = join([L.text, words[k].toLowerCase(), R.text])
+      const text = join([L.text, comma ? ',' : '', words[k].toLowerCase(), R.text])
       if (L.ok || R.ok) return { ok: true, text }
       return { ok: false, text, reason: (L as any).reason }
     }
@@ -681,12 +810,21 @@ function convertWords(words: string[], mode: 'passive' | 'active'): Result {
 function convertSentence(sentence: string, mode: 'passive' | 'active'): Result {
   const { body, punct } = splitPunct(sentence)
   if (punct === '?') return { ok: false, text: sentence.trim(), reason: 'Questions are not supported yet.' }
-  const words = body.split(/\s+/).filter(Boolean)
+  // Keep "(...)" and "[...]" in one piece so they move with the words around them.
+  const held: string[] = []
+  const protectedBody = body.replace(/\([^()]*\)|\[[^\[\]]*\]/g, (m) => {
+    held.push(m)
+    return ` __p${held.length - 1}__ `
+  })
+  if (/[;:]/.test(protectedBody)) return { ok: false, text: sentence.trim(), reason: 'Sentences with a colon or semicolon are left as they are.' }
+  if (/[()\[\]]/.test(protectedBody)) return { ok: false, text: sentence.trim(), reason: 'Unclosed brackets, so it was left as it is.' }
+  const words = protectedBody.replace(/,(?=\s|$)/g, ' , ').split(/\s+/).filter(Boolean)
   if (!words.length) return { ok: false, text: sentence.trim(), reason: 'Empty sentence.' }
   setContext(words)
   const r = convertWords(words, mode)
   if (!r.ok) return { ok: false, text: sentence.trim(), reason: r.reason }
-  return { ok: true, text: capitalize(r.text) + punct }
+  const text = r.text.replace(/__p(\d+)__/gi, (_, n) => held[Number(n)] ?? '')
+  return { ok: true, text: capitalize(text) + punct }
 }
 
 export function toPassive(sentence: string): Result {
