@@ -1,6 +1,6 @@
-// Rule-based active <-> passive converter for simple English sentences.
-// It looks for: subject + verb group + object (+ the rest of the sentence).
-// It is meant for short, plain sentences, not long or complex ones.
+// Rule-based active <-> passive converter for English sentences.
+// It looks for: subject + verb group + object (+ the rest of the sentence),
+// and uses the compromise NLP library to tag and conjugate verbs it does not know.
 
 import nlp from 'compromise'
 
