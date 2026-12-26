@@ -35,6 +35,9 @@
   "admit": {
     "v": "confess acknowledge"
   },
+  "adoption": {
+    "n": ""
+  },
   "advice": {
     "n": "guidance counsel"
   },
@@ -57,7 +60,10 @@
     "r": ""
   },
   "agree": {
-    "v": "concur"
+    "v": ""
+  },
+  "agreed": {
+    "a": ""
   },
   "airport": {
     "n": ""
@@ -155,7 +161,7 @@
     "v": "come"
   },
   "article": {
-    "n": "essay"
+    "n": ""
   },
   "artist": {
     "n": ""
@@ -169,6 +175,9 @@
   },
   "assemble": {
     "v": "build construct"
+  },
+  "assign": {
+    "v": ""
   },
   "assume": {
     "v": "presume"
@@ -394,7 +403,7 @@
     "n": ""
   },
   "break": {
-    "v": "shatter smash",
+    "v": "",
     "n": "pause"
   },
   "breakfast": {
@@ -473,6 +482,12 @@
   "cake": {
     "n": ""
   },
+  "calculate": {
+    "v": ""
+  },
+  "calculated": {
+    "a": ""
+  },
   "call": {
     "v": "phone summon",
     "n": ""
@@ -503,7 +518,8 @@
     "r": "cautiously"
   },
   "carry": {
-    "v": "transport haul"
+    "v": "",
+    "vt": ""
   },
   "case": {
     "n": ""
@@ -575,7 +591,7 @@
     "n": "lesson"
   },
   "clean": {
-    "a": "spotless tidy",
+    "a": "",
     "v": "scrub tidy"
   },
   "clear": {
@@ -624,7 +640,7 @@
     "n": "shade hue"
   },
   "come": {
-    "v": "arrive"
+    "v": ""
   },
   "comfortable": {
     "a": "cozy"
@@ -654,6 +670,12 @@
   "computer": {
     "n": "machine"
   },
+  "concept": {
+    "n": "idea notion"
+  },
+  "configuration": {
+    "n": ""
+  },
   "consider": {
     "v": "contemplate"
   },
@@ -663,8 +685,14 @@
   "construction": {
     "n": ""
   },
+  "containing": {
+    "v": ""
+  },
   "continue": {
     "v": "proceed persist"
+  },
+  "contribution": {
+    "n": ""
   },
   "conversation": {
     "n": "discussion chat"
@@ -682,6 +710,10 @@
   "copy": {
     "v": "duplicate replicate"
   },
+  "core": {
+    "n": "",
+    "a": ""
+  },
   "corner": {
     "n": ""
   },
@@ -696,10 +728,13 @@
     "n": "sofa"
   },
   "count": {
-    "v": "tally"
+    "v": ""
   },
   "country": {
     "n": "nation state"
+  },
+  "counts": {
+    "n": ""
   },
   "courage": {
     "n": "bravery"
@@ -806,7 +841,7 @@
     "v": "dispute"
   },
   "describe": {
-    "v": "portray"
+    "v": ""
   },
   "deserve": {
     "v": "merit"
@@ -833,6 +868,9 @@
   "destroyed": {
     "n": "",
     "a": "ruined wrecked"
+  },
+  "detect": {
+    "v": ""
   },
   "develop": {
     "v": ""
@@ -884,6 +922,9 @@
     "n": "hound canine",
     "v": ""
   },
+  "domain": {
+    "n": ""
+  },
   "done": {
     "n": ""
   },
@@ -895,6 +936,9 @@
     "v": "question"
   },
   "down": {
+    "n": ""
+  },
+  "draft": {
     "n": ""
   },
   "drag": {
@@ -941,6 +985,12 @@
   },
   "earn": {
     "v": "gain"
+  },
+  "earning": {
+    "n": ""
+  },
+  "earnings": {
+    "n": ""
   },
   "earth": {
     "n": "world globe"
@@ -1008,6 +1058,9 @@
   "especially": {
     "r": "particularly"
   },
+  "evaluation": {
+    "n": ""
+  },
   "even": {
     "r": ""
   },
@@ -1041,6 +1094,9 @@
   "exciting": {
     "a": "thrilling"
   },
+  "exclude": {
+    "v": ""
+  },
   "exhausted": {
     "n": "",
     "a": "drained weary"
@@ -1064,6 +1120,12 @@
   "explain": {
     "v": "clarify"
   },
+  "expose": {
+    "v": ""
+  },
+  "exposed": {
+    "a": ""
+  },
   "extra": {
     "a": "additional"
   },
@@ -1078,7 +1140,7 @@
     "n": ""
   },
   "fact": {
-    "n": "truth"
+    "n": ""
   },
   "factory": {
     "n": "plant mill"
@@ -1152,6 +1214,9 @@
   "film": {
     "n": "movie"
   },
+  "filter": {
+    "v": ""
+  },
   "final": {
     "a": "last ultimate"
   },
@@ -1187,7 +1252,7 @@
     "n": "blaze"
   },
   "flat": {
-    "a": "level even"
+    "a": ""
   },
   "flight": {
     "n": ""
@@ -1202,7 +1267,7 @@
     "v": "soar"
   },
   "follow": {
-    "v": "trail"
+    "v": ""
   },
   "food": {
     "n": ""
@@ -1249,7 +1314,7 @@
     "n": ""
   },
   "full": {
-    "a": "packed"
+    "a": ""
   },
   "fund": {
     "v": "finance"
@@ -1280,6 +1345,9 @@
   },
   "general": {
     "a": ""
+  },
+  "generate": {
+    "v": ""
   },
   "get": {
     "v": "obtain acquire"
@@ -1356,6 +1424,9 @@
   },
   "greet": {
     "v": "welcome"
+  },
+  "ground": {
+    "n": ""
   },
   "group": {
     "n": "bunch"
@@ -1603,8 +1674,14 @@
   "insult": {
     "v": "offend"
   },
+  "integrity": {
+    "n": ""
+  },
   "interesting": {
     "a": "fascinating intriguing engaging"
+  },
+  "internal": {
+    "a": ""
   },
   "invite": {
     "v": "welcome"
@@ -1696,7 +1773,8 @@
     "a": "tardy"
   },
   "later": {
-    "r": "afterward"
+    "r": "",
+    "a": ""
   },
   "laugh": {
     "v": "chuckle giggle",
@@ -1869,6 +1947,9 @@
   "match": {
     "n": "",
     "v": ""
+  },
+  "matching": {
+    "a": ""
   },
   "matter": {
     "n": ""
@@ -2071,7 +2152,7 @@
     "r": "currently presently"
   },
   "number": {
-    "n": "figure"
+    "n": ""
   },
   "nurse": {
     "n": "caregiver"
@@ -2126,6 +2207,9 @@
   "opportunity": {
     "n": "chance"
   },
+  "optional": {
+    "a": ""
+  },
   "order": {
     "n": "",
     "v": "command"
@@ -2133,8 +2217,17 @@
   "ordinary": {
     "a": "common normal"
   },
+  "organize": {
+    "v": ""
+  },
+  "organized": {
+    "a": ""
+  },
   "other": {
     "a": "alternative"
+  },
+  "output": {
+    "n": ""
   },
   "owe": {
     "v": ""
@@ -2191,9 +2284,12 @@
     "n": "trail track"
   },
   "pay": {
+    "n": "",
     "v": "",
-    "n": "wage salary",
     "vt": ""
+  },
+  "payload": {
+    "n": ""
   },
   "peace": {
     "n": "harmony calm"
@@ -2254,6 +2350,9 @@
   "pile": {
     "n": "heap stack"
   },
+  "pipeline": {
+    "n": ""
+  },
   "pissed": {
     "n": ""
   },
@@ -2273,7 +2372,7 @@
     "n": "aircraft jet"
   },
   "plant": {
-    "v": "sow"
+    "v": ""
   },
   "plate": {
     "n": "dish"
@@ -2495,6 +2594,10 @@
   "reason": {
     "n": "cause motive"
   },
+  "recall": {
+    "n": "",
+    "v": ""
+  },
   "receive": {
     "v": "obtain get"
   },
@@ -2510,8 +2613,14 @@
   "reduce": {
     "v": "decrease lower lessen"
   },
+  "reference": {
+    "n": ""
+  },
   "refuse": {
     "v": "decline reject"
+  },
+  "registration": {
+    "n": ""
   },
   "reject": {
     "v": "refuse decline"
@@ -2554,17 +2663,23 @@
   "reporter": {
     "n": "journalist"
   },
+  "resolve": {
+    "v": ""
+  },
   "respect": {
     "v": "admire"
   },
   "respond": {
     "v": "reply answer"
   },
+  "responsibility": {
+    "n": ""
+  },
   "responsible": {
     "a": ""
   },
   "rest": {
-    "n": "break",
+    "n": "",
     "v": "relax"
   },
   "restaurant": {
@@ -2572,6 +2687,9 @@
   },
   "result": {
     "n": "outcome"
+  },
+  "retrieval": {
+    "n": ""
   },
   "return": {
     "v": "",
@@ -2664,7 +2782,7 @@
     "a": "identical"
   },
   "save": {
-    "v": "rescue preserve"
+    "v": ""
   },
   "say": {
     "v": "remark"
@@ -2674,6 +2792,9 @@
   },
   "scared": {
     "a": "frightened afraid terrified"
+  },
+  "scheme": {
+    "n": ""
   },
   "school": {
     "n": "academy"
@@ -2707,15 +2828,24 @@
     "a": "",
     "n": ""
   },
+  "secondary": {
+    "a": ""
+  },
   "secret": {
     "a": "hidden",
-    "n": "mystery"
+    "n": ""
+  },
+  "secrets": {
+    "n": ""
   },
   "see": {
     "v": "notice spot"
   },
   "seem": {
     "v": "appear"
+  },
+  "selected": {
+    "a": ""
   },
   "self": {
     "n": ""
@@ -2746,6 +2876,9 @@
   },
   "set": {
     "v": "",
+    "n": ""
+  },
+  "settlement": {
     "n": ""
   },
   "shake": {
@@ -2825,6 +2958,12 @@
   "simply": {
     "r": "merely"
   },
+  "simulate": {
+    "v": ""
+  },
+  "simulated": {
+    "a": ""
+  },
   "sing": {
     "v": "perform",
     "vt": "perform"
@@ -2887,6 +3026,9 @@
   },
   "smooth": {
     "a": "even sleek"
+  },
+  "snapshot": {
+    "n": ""
   },
   "snow": {
     "n": "snowfall"
@@ -3087,7 +3229,7 @@
   },
   "take": {
     "v": "",
-    "vt": "grab seize"
+    "vt": ""
   },
   "talk": {
     "v": "chat speak",
@@ -3171,6 +3313,9 @@
     "n": "idea notion"
   },
   "thousand": {
+    "n": ""
+  },
+  "threshold": {
     "n": ""
   },
   "through": {
@@ -3264,11 +3409,11 @@
     "a": "accurate genuine"
   },
   "trust": {
-    "v": "believe",
+    "v": "",
     "n": "faith confidence"
   },
   "truth": {
-    "n": "fact reality"
+    "n": ""
   },
   "try": {
     "v": "attempt",
@@ -3296,6 +3441,12 @@
   },
   "unit": {
     "n": ""
+  },
+  "unreliable": {
+    "a": ""
+  },
+  "unused": {
+    "a": ""
   },
   "up": {
     "n": ""
@@ -3409,6 +3560,9 @@
   "weather": {
     "n": ""
   },
+  "web": {
+    "n": ""
+  },
   "wedding": {
     "n": "marriage"
   },
@@ -3498,7 +3652,7 @@
     "n": "term"
   },
   "work": {
-    "v": "labor toil",
+    "v": "",
     "n": "task labor"
   },
   "worker": {

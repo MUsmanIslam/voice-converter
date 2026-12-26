@@ -10,7 +10,7 @@ const { load, loadForDocuments } = useSynonymReplacer()
 
 const fileName = ref('')
 const keep = ref('')
-const moreWords = ref(false)
+const moreWords = ref(true)
 const original = ref<ArrayBuffer | null>(null)
 const result = ref<DocxResult | null>(null)
 const progress = ref(0)
@@ -159,7 +159,7 @@ async function downloadPdf() {
     <div class="keep">
       <label for="doc-keep">Words to keep when replacing synonyms (optional)</label>
       <input id="doc-keep" v-model="keep" type="text" placeholder="e.g. pipeline, ledger" />
-      <label class="check"><input v-model="moreWords" type="checkbox" /> Change as many words as possible (check the result carefully)</label>
+      <label class="check"><input v-model="moreWords" type="checkbox" /> Change as many words as possible. Untick for safer, fewer changes.</label>
       <p class="hint">Headings, quotes, citations, the reference list and words used often in the file are always kept.</p>
     </div>
 

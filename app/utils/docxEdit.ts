@@ -131,7 +131,8 @@ function editRuns(ts: Element[], edits: Edit[]) {
   }
 }
 
-const KEY_TERM_USES = 4 // a word used this often in one document is treated as a key term
+// A word used this often in one document is treated as a key term.
+const KEY_TERM_USES = { careful: 4, full: 9 }
 const REFERENCES = /^[\d.\s]*(references|bibliography|works cited|reference list)\s*:?$/i
 
 // Quoted text, anything in brackets, and names of files, fields or code.
@@ -162,7 +163,8 @@ export async function replaceSynonymsInDocx(
 
   const uses = new Map<string, number>()
   for (const { text } of paragraphs) for (const w of wordsIn(text)) uses.set(rough(w), (uses.get(rough(w)) ?? 0) + 1)
-  const isKeyTerm = (w: string) => (uses.get(rough(w.toLowerCase())) ?? 0) >= KEY_TERM_USES
+  const level = options.linkingWords ? 'full' : 'careful'
+  const isKeyTerm = (w: string) => (uses.get(rough(w.toLowerCase())) ?? 0) >= KEY_TERM_USES[level]
 
   let converted = 0
   let unchanged = 0
@@ -174,7 +176,7 @@ export async function replaceSynonymsInDocx(
     if (REFERENCES.test(text.trim())) inReferences = true
     if (text.trim()) {
       // Short pieces are labels, table heads and captions.
-      const skip = inReferences || skipParagraph(p) || wordsIn(text).length < 5
+      const skip = inReferences || skipParagraph(p) || wordsIn(text).length < (level === 'full' ? 3 : 5)
       const safe = [...text.matchAll(PROTECTED)].map((m) => [m.index, m.index + m[0].length] as const)
       const found = skip ? [] : replacer.replaceWithDetails(text, options).replacements
       const swaps = found
